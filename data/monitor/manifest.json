@@ -1,0 +1,57 @@
+{
+  "repository": "https://github.com/LUOaini1213/sg-bus-network-monitor",
+  "commit": "afe1a35fc3b56e6cc36a5c9f71f5e9846de87b0c",
+  "branch": "main (default branch HEAD at retrieval)",
+  "retrieved_utc": "2026-11-08T19:12:50Z",
+  "files": [
+    {
+      "path": "outputs/priority_screen.csv",
+      "file": "data/monitor/priority_screen.csv.gz",
+      "git_blob_sha1": "3125f0166c054737275daec2b64ed83b58761631",
+      "sha256": "d2e283e3a969a44ca7a2b647a870945046bb06922c58e7f7d4186aa43fb5e6a3",
+      "bytes": 676564
+    },
+    {
+      "path": "outputs/priority_by_morning.csv",
+      "file": "data/monitor/priority_by_morning.csv.gz",
+      "git_blob_sha1": "cb4694ce4206b587d8eb0555d0e8417f1311b6e6",
+      "sha256": "8515d5ce72152157d713ba6ca91310616d337493a3f9123df6f105d67aa36d17",
+      "bytes": 1628926
+    },
+    {
+      "path": "outputs/priority_stability.json",
+      "file": "data/monitor/priority_stability.json.gz",
+      "git_blob_sha1": "63a721d70aeb6f0ce1319c554e6dd3a30bb77573",
+      "sha256": "1d7336d55635c6d9c23070d235321a1bc245e6bffa58308c5008bf472b68a53c",
+      "bytes": 3477
+    },
+    {
+      "path": "outputs/priority_screen_metadata.json",
+      "file": "data/monitor/priority_screen_metadata.json.gz",
+      "git_blob_sha1": "49f69d36163a30ce18f049f61b59d060a206e13a",
+      "sha256": "56be174bb27f5eb7ef2779babe58a3a5ec4dd95562f54cf4fdfacd9bc9a335ed",
+      "bytes": 932
+    },
+    {
+      "path": "outputs/corridor_links.csv",
+      "file": "data/monitor/corridor_links.csv.gz",
+      "git_blob_sha1": "292e364b6bdd618c1faa3aab7f170744d71b8698",
+      "sha256": "503e8d4fa164828f68508dd4fb6f713096814da5a275a7172a3b73d63b3b1220",
+      "bytes": 1923962
+    },
+    {
+      "path": "data/reference/busroutes_20260422.csv.gz",
+      "file": "data/monitor/busroutes_20260422.csv.gz",
+      "git_blob_sha1": "97487ee74875110733b19c348d74c52d3d7d2bb9",
+      "sha256": "5982fa97e9f8d2f14d69d94075cb7ab2a69f46cc40b54295811ffbfa4dd4eb00",
+      "bytes": 172447
+    },
+    {
+      "path": "outputs/stop_profile_2026-08.csv",
+      "file": "data/monitor/stop_profile_2026-08.csv.gz",
+      "git_blob_sha1": "7e007705ac293df2727854c12aa521bcb6ab9de5",
+      "sha256": "211b2a5962aa346b4ea8877017be717cbd6d5da0143d05e9dac615e88eeddbaf",
+      "bytes": 710009
+    }
+  ]
+}

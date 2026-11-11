@@ -1,0 +1,8 @@
+{
+  "total": 100,
+  "passed": 100,
+  "failed": 0,
+  "skipped": 0,
+  "sumo_tests": 11,
+  "command": "python -m pytest -q"
+}

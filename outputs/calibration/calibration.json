@@ -1,0 +1,53 @@
+{
+  "q_major_veh_per_h_per_lane": 80.0,
+  "q_minor_veh_per_h_per_lane": 70.0,
+  "q_feed_veh_per_h": 4250.0,
+  "grid": {
+    "q_major": [
+      80,
+      110,
+      140
+    ],
+    "q_minor": [
+      45,
+      70,
+      95
+    ],
+    "q_feed": [
+      2000,
+      2750,
+      3500,
+      4250
+    ],
+    "unit": "q_major, q_minor: vehicles per hour per lane at the network boundary; q_feed: vehicles per hour entering Bendemeer Road's through carriageway from Woodsville Tunnel",
+    "note": "Third calibration design (the one used). Design 1 (q_major 40-140 x q_minor 15-60, gap-actuated signals, no separate corridor inflow) reached the lowest network-wide RMSE but left the corridor links about 11 km/h too fast at its best point, on a grid corner: outputs/calibration/first_design_actuated.csv. Design 2 (this grid, Webster fixed-time plans without a minimum green) was stopped after 16 of 36 points: Webster gave Lavender Street 13 s of the 120 s cycle at the junction with Bendemeer Road and Lavender Street links ran at 3-5 km/h against about 30-40 observed: outputs/calibration/second_design_webster_partial.csv. Design 3 adds a minimum green on main phases (config/assumptions.json, signals.min_main_green_s)."
+  },
+  "seeds": [
+    101,
+    102
+  ],
+  "chosen_on_grid_boundary": true,
+  "targets": 27,
+  "corridor_targets": 5,
+  "rmse_kmh": 10.44714057742623,
+  "mae_kmh": 9.070592393903148,
+  "bias_kmh": -2.9096777901766955,
+  "share_in_daily_range": 0.14814814814814814,
+  "corridor_rmse_kmh": 6.6354488213037985,
+  "corridor_mae_kmh": 5.905648031087994,
+  "corridor_bias_kmh": 2.0807523646070143,
+  "corridor_share_in_daily_range": 0.4,
+  "observed_mean_kmh": 33.74366837539265,
+  "simulated_mean_kmh": 30.833990585215954,
+  "corr_sim_obs": 0.5012070820943342,
+  "car_trips_per_run_mean": 9051.0,
+  "runner_up": {
+    "q_major": 110.0,
+    "q_minor": 70.0,
+    "q_feed": 4250.0,
+    "all_rmse": 10.602210380057958
+  },
+  "teleports_per_run_mean": 0.5,
+  "cars_not_inserted_per_run_mean": 222.5,
+  "note": "Observed: multi-morning AM speed per link (median over 16-23 Oct 2026, LTA speed bands, from the monitor screen). Simulated: car space-mean speed over the stop-to-stop path, 07:45-08:45, mean of the calibration seeds."
+}

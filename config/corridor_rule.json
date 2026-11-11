@@ -1,0 +1,8 @@
+{
+  "max_km": 2.0,
+  "top_k": 10,
+  "stable_rank": 3,
+  "stable_min_mornings": 5,
+  "min_match": 0.75,
+  "note": "Set before the corridor-level ranking was first computed (the link-level screen had been read). stable_min_mornings = 5 of 6 tolerates the thin 16 October morning (4 snapshots, all from 08:37)."
+}

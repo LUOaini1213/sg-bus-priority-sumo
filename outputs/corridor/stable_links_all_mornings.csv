@@ -1,0 +1,4 @@
+screen_rank,from_stop,to_stop,from_RoadName,from_Description,to_Description,link_km,bus_h_lost_per_h,match_ratio
+1,72019,83119,Jln Eunos,Opp Blk 322,Opp Blk 16,0.7,0.490275,0.521926
+3,59041,59051,Yishun Ave 2,Bef Khatib Stn,Blk 790,0.4,0.461875,0.930007
+6,98019,76249,Loyang Ave,Opp Blk 149A,Blk 370,0.6,0.443482,1

@@ -1,0 +1,7 @@
+tls,name,kind,stop_line_m,buses,bus_delay_mean_s,bus_delay_p90_s
+11240955792,signalised crossing at 370 m,midblock,369.390,1358,17.502,29.282
+8134585254,signalised crossing at 700 m,midblock,699.560,1358,18.991,30.680
+8144566427,signalised crossing at 950 m,midblock,954.770,1358,23.885,30.884
+joinedS_14122119000_cluster_14122118998_14122118999_14122134701_14122134702_#3more,Boon Keng Road,junction,1175.740,1358,13.341,26.341
+5280368554,signalised crossing at 1330 m,midblock,1325.610,1095,10.338,22.010
+joinedS_cluster_236310547_236310575_5726003413_5726003414_#2more_cluster_236320394_236320583_5726003418,Lavender Street,junction,1517.710,1471,22.149,42.476

@@ -1,0 +1,81 @@
+{
+  "route_file": "data/reference/busroutes_20260422.csv.gz (monitor repo, pulled 2026-04-22)",
+  "frequency_fit": {
+    "links_in_fit_national": 7483,
+    "service_directions": 775,
+    "median_abs_err_bph_national": 0.0025281991905838908,
+    "links_in_study_area": 64,
+    "max_abs_err_bph_study_area": 0.07478708819779101,
+    "median_abs_err_bph_study_area": 0.00332659756105258
+  },
+  "services_modelled": 48,
+  "stops_mapped": 42,
+  "stops_unmapped": [
+    "50361",
+    "52049",
+    "52109",
+    "52119",
+    "52129",
+    "52451",
+    "60089",
+    "60211",
+    "60219",
+    "60251"
+  ],
+  "corridor_bph": [
+    {
+      "from_stop": "60179",
+      "to_stop": "60159",
+      "modelled_bph": 68.72338009464859,
+      "monitor_bph": 68.72662178759904,
+      "in_fit": true
+    },
+    {
+      "from_stop": "60159",
+      "to_stop": "60139",
+      "modelled_bph": 72.86123520077165,
+      "monitor_bph": 72.86455282208179,
+      "in_fit": true
+    },
+    {
+      "from_stop": "60139",
+      "to_stop": "60119",
+      "modelled_bph": 72.86123520077165,
+      "monitor_bph": 72.86455282208179,
+      "in_fit": true
+    },
+    {
+      "from_stop": "60119",
+      "to_stop": "60099",
+      "modelled_bph": 55.345558564857896,
+      "monitor_bph": 55.35200878450306,
+      "in_fit": true
+    },
+    {
+      "from_stop": "60099",
+      "to_stop": "07329",
+      "modelled_bph": 61.951717672091064,
+      "monitor_bph": 61.95351254390156,
+      "in_fit": true
+    }
+  ],
+  "path_segments_checked": 225,
+  "path_segments_flagged": [
+    {
+      "service": "140",
+      "from": "50341",
+      "to": "50339",
+      "model_m": 292.0,
+      "datamall_m": 800.0
+    },
+    {
+      "service": "140",
+      "from": "60161",
+      "to": "60179",
+      "model_m": 394.9,
+      "datamall_m": 800.0
+    }
+  ],
+  "median_stop_to_edge_m": 7.2137203536006815,
+  "max_stop_to_edge_m": 16.46895078876215
+}

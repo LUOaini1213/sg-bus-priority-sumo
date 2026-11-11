@@ -1,0 +1,66 @@
+{
+  "bus_lanes": {
+    "source": "LTA, Bus Priority Schemes",
+    "url": "https://www.lta.gov.sg/content/ltagov/en/who_we_are/our_work/public_transport_system/bus/bus_priority_schemes.html",
+    "page_last_updated": "29 April 2026",
+    "retrieved": "2026-11-09",
+    "part_day_hours": "Mon-Fri 07:30-09:30 and 17:00-20:00; not on Saturdays, Sundays or public holidays",
+    "full_day_hours": "Mon-Sat 07:30-23:00; not on Sundays or public holidays",
+    "bus_only_lane_hours": "all times",
+    "who_may_use": "During operating hours only buses, bicycles in single file, and emergency and police vehicles on urgent duty; non-scheduled buses may drive in the lane but not stop in it.",
+    "turning": "The page says drivers who need to turn may use the dotted (broken) part of the bus lane.",
+    "signal_priority": "The page describes signal priority at junctions as giving buses a head start, including to help them make a right turn at the next junction."
+  },
+  "lane_markings": {
+    "source": "LTA Lane Marking (GEOJSON), data.gov.sg dataset d_fa71cc0c433275f4d2b0133358cc4fbf",
+    "url": "https://data.gov.sg/datasets/d_fa71cc0c433275f4d2b0133358cc4fbf/view",
+    "codes_used": {
+      "L": "0.3m width - Yellow - Continuous - Bus lane",
+      "A1": "1m, int 1m, 0.1m - Yellow - Dash - Break of normal bus lane",
+      "Q / Q1 / Q2 / A6": "red full-day bus lane markings (none on the corridor)"
+    },
+    "retrieved": "2026-11-09"
+  },
+  "signals": {
+    "source": "LTA media reply, Traffic data used to optimise network flow while prioritising safety",
+    "url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/3/media-replies/traffic-data-used-to-optimise-network-flow-while-prioritising-sa.html",
+    "date": "12 March 2026",
+    "retrieved": "2026-11-09",
+    "summary": "GLIDE uses real-time data from sensors in the road to coordinate signals; local timings are balanced against coordination along the corridor; red intervals let an activated pedestrian phase complete."
+  },
+  "bus_load": {
+    "source": "MOT, Written reply to Parliamentary Question on average passenger load on trunk and feeder bus services during peak hours",
+    "url": "https://www.mot.gov.sg/news/details/written-reply-to-parliamentary-question-on-average-passenger-load-on-trunk-and-feeder-bus-services-during-peak-hours",
+    "date": "5 July 2022",
+    "retrieved": "2026-11-09",
+    "summary": "Average weekday peak-hour passenger load on trunk services rose from 43% to 50% of capacity between January and mid-June 2022 (feeder 39% to 44%). The reply does not state the capacity per bus."
+  },
+  "lane_widths": {
+    "source": "LTA, Code of Practice on Street Work Proposals relating to Development Works, Version 2.0 (April 2019)",
+    "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/Street_Work_Proposals/codes_of_practice/RT-COP_V2.0_April_2019.pdf",
+    "retrieved": "2026-11-09",
+    "pdf_sha256": "f6cfdfc28c0429eac1413455a350c6be734501eea10c16fbd15ead7c937afba1",
+    "kerb_side_lane_m": 3.5,
+    "inner_lane_m": 3.2,
+    "where": "PDF page 46 (road reserve typology, revised from 3.7 m and 3.5 m) and page 48 (new roads); page 23: accesses to be located away from traffic junctions, bus stops and pedestrian crossings; page 113: intersection sight distance at accesses (Figure 3.20)."
+  },
+  "data_licences": {
+    "datamall": {
+      "source": "LTA DataMall API Terms of Service (clause 1: use of the datasets is governed by the Singapore Open Data Licence)",
+      "url": "https://datamall.lta.gov.sg/content/datamall/en/api-terms-of-service.html",
+      "page_last_updated": "9 July 2025",
+      "retrieved": "2026-11-09"
+    },
+    "singapore_open_data_licence": {
+      "source": "Singapore Open Data Licence version 1.0",
+      "url": "https://data.gov.sg/open-data-licence",
+      "retrieved": "2026-11-09"
+    },
+    "osm": {
+      "source": "OpenStreetMap copyright and licence (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "retrieved": "2026-11-09",
+      "summary": "Open Database License (ODbL); credit OpenStreetMap and state that the data is available under the ODbL."
+    }
+  }
+}

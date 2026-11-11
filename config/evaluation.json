@@ -1,0 +1,6 @@
+{
+  "approach_window_m": 150,
+  "side_approach_m": 300,
+  "spillback_fill_share": 0.9,
+  "note": "approach_window_m: bus delay before each corridor signal is measured over the corridor edges that end within this distance of its stop line (whole edges), without reaching back past the previous signal. side_approach_m: target length of the side-road approach chains watched by lane-area detectors (sgbp.sim.APPROACH_M; whole edges, so a chain can be shorter or longer). spillback_fill_share: a minute counts as spillback when the queue fills this share of the chain (sgbp.summary)."
+}

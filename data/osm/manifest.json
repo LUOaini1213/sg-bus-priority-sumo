@@ -1,0 +1,16 @@
+{
+  "source": "OpenStreetMap via Overpass API (https://overpass-api.de/api/interpreter)",
+  "licence": "ODbL 1.0 - (c) OpenStreetMap contributors - https://www.openstreetmap.org/copyright",
+  "retrieved_utc": "2026-11-08T18:55:58Z",
+  "osm_base": "2026-11-08T18:54:28Z",
+  "bbox_swne": [
+    1.31,
+    103.8565,
+    1.329,
+    103.8715
+  ],
+  "query": "[out:xml][timeout:180][bbox:1.31,103.8565,1.329,103.8715];\n(way[\"highway\"~\"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential)$\"];\n node[\"highway\"=\"traffic_signals\"];\n node[\"highway\"=\"bus_stop\"];\n node[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"];);\n(._;>;);\nout body;\n",
+  "file": "data/osm/study_area.osm.xml.gz",
+  "sha256_uncompressed": "23965d54848bfd891594540f155a9a3eab1cf1d90e5a92fd5fec267f5dfba2e6",
+  "bytes_uncompressed": 635374
+}

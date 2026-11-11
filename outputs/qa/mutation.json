@@ -1,0 +1,271 @@
+{
+  "mutants": 52,
+  "valid": 52,
+  "killed": 52,
+  "survived": [],
+  "not_applied_or_invalid": [],
+  "suite": "pytest -m 'not sumo'",
+  "minutes": 3.7,
+  "results": [
+    {
+      "file": "metrics.py",
+      "mutant": "P90 computed as P80",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "population instead of sample SD",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "paired difference sign flipped",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "normal instead of t quantile",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "pairs seeds the baseline does not have",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "ties counted as gains",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "CI-excludes-zero logic",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "occupancies swapped",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "break-even sign",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "bias as MAE",
+      "status": "killed"
+    },
+    {
+      "file": "metrics.py",
+      "mutant": "daily-range test",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "successor with fewest buses",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "corridor length cap",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "overlapping corridors allowed",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "rank ties",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "stability threshold",
+      "status": "killed"
+    },
+    {
+      "file": "corridor.py",
+      "mutant": "speed-band coverage gate dropped",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "window by actual instead of planned departure",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "incomplete buses kept",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "first-stop dwell counted",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "link speed arithmetic",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "queue summed over lanes",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "spillback threshold",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "never-inserted cars charged nothing",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "never-inserted cars left out of car delay",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "dwell not subtracted from bus delay",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "scheme and baseline swapped",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "delay window reaches past the previous signal",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "junction delay from the wrong scheme",
+      "status": "killed"
+    },
+    {
+      "file": "evaluate.py",
+      "mutant": "loop buses kept in edge delays",
+      "status": "killed"
+    },
+    {
+      "file": "demand.py",
+      "mutant": "car demand not seeded",
+      "status": "killed"
+    },
+    {
+      "file": "demand.py",
+      "mutant": "dwell without Poisson boardings",
+      "status": "killed"
+    },
+    {
+      "file": "demand.py",
+      "mutant": "bus departures not phased",
+      "status": "killed"
+    },
+    {
+      "file": "demand.py",
+      "mutant": "boardings not shared between services",
+      "status": "killed"
+    },
+    {
+      "file": "buses.py",
+      "mutant": "ambiguous directions used",
+      "status": "killed"
+    },
+    {
+      "file": "buses.py",
+      "mutant": "heading from the last run only",
+      "status": "killed"
+    },
+    {
+      "file": "monitor.py",
+      "mutant": "git blob header",
+      "status": "killed"
+    },
+    {
+      "file": "monitor.py",
+      "mutant": "screen metadata hash not checked",
+      "status": "killed"
+    },
+    {
+      "file": "corridor_net.py",
+      "mutant": "marking gap merge",
+      "status": "killed"
+    },
+    {
+      "file": "corridor_net.py",
+      "mutant": "tiny split pieces",
+      "status": "killed"
+    },
+    {
+      "file": "corridor_net.py",
+      "mutant": "coverage by piece start",
+      "status": "killed"
+    },
+    {
+      "file": "queue_jump.py",
+      "mutant": "head start not all-red for others",
+      "status": "killed"
+    },
+    {
+      "file": "queue_jump.py",
+      "mutant": "head start after the green",
+      "status": "killed"
+    },
+    {
+      "file": "signals.py",
+      "mutant": "minimum green taken equally, not by surplus",
+      "status": "killed"
+    },
+    {
+      "file": "signals.py",
+      "mutant": "minimum green not enforced near the limit",
+      "status": "killed"
+    },
+    {
+      "file": "geo.py",
+      "mutant": "kerb side flipped",
+      "status": "killed"
+    },
+    {
+      "file": "corridor_net.py",
+      "mutant": "marking distance tolerance",
+      "status": "killed"
+    },
+    {
+      "file": "summary.py",
+      "mutant": "car section starts before the four-lane part",
+      "status": "killed"
+    },
+    {
+      "file": "paths.py",
+      "mutant": "fingerprint keeps only the dated header",
+      "status": "killed"
+    },
+    {
+      "file": "calibrate.py",
+      "mutant": "calibration by bias",
+      "status": "killed"
+    },
+    {
+      "file": "report.py",
+      "mutant": "percent format",
+      "status": "killed"
+    },
+    {
+      "file": "report.py",
+      "mutant": "code spans not stripped in the digit check",
+      "status": "killed"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "q_major": [
+    80,
+    110,
+    140
+  ],
+  "q_minor": [
+    45,
+    70,
+    95
+  ],
+  "q_feed": [
+    2000,
+    2750,
+    3500,
+    4250
+  ],
+  "unit": "q_major, q_minor: vehicles per hour per lane at the network boundary; q_feed: vehicles per hour entering Bendemeer Road's through carriageway from Woodsville Tunnel",
+  "note": "Third calibration design (the one used). Design 1 (q_major 40-140 x q_minor 15-60, gap-actuated signals, no separate corridor inflow) reached the lowest network-wide RMSE but left the corridor links about 11 km/h too fast at its best point, on a grid corner: outputs/calibration/first_design_actuated.csv. Design 2 (this grid, Webster fixed-time plans without a minimum green) was stopped after 16 of 36 points: Webster gave Lavender Street 13 s of the 120 s cycle at the junction with Bendemeer Road and Lavender Street links ran at 3-5 km/h against about 30-40 observed: outputs/calibration/second_design_webster_partial.csv. Design 3 adds a minimum green on main phases (config/assumptions.json, signals.min_main_green_s)."
+}

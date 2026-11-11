@@ -1,0 +1,33 @@
+{
+  "dataset": "LTA Lane Marking (GEOJSON)",
+  "dataset_id": "d_fa71cc0c433275f4d2b0133358cc4fbf",
+  "url": "https://data.gov.sg/datasets/d_fa71cc0c433275f4d2b0133358cc4fbf/view",
+  "publisher": "Land Transport Authority",
+  "last_updated_at": "2026-10-06T10:08:54+08:00",
+  "coverage_start": "2025-10-05T00:00:00+08:00",
+  "accessed_utc": "2026-11-08T18:53:36Z",
+  "licence": "Singapore Open Data Licence version 1.0 - https://data.gov.sg/open-data-licence",
+  "attribution": "Contains information from LTA Lane Marking (GEOJSON) accessed on the date above, made available under the terms of the Singapore Open Data Licence version 1.0.",
+  "full_download_sha256": "fc8d674d9b5f612365075235e018d48f237608a4d72f69f3f344f40a18a55010",
+  "full_download_features": 378460,
+  "kept_codes": [
+    "A1",
+    "A3",
+    "A6",
+    "A7",
+    "D1",
+    "L",
+    "Q",
+    "Q1",
+    "Q2",
+    "S",
+    "Y"
+  ],
+  "bbox_swne": [
+    1.31,
+    103.8565,
+    1.329,
+    103.8715
+  ],
+  "kept_features": 176
+}

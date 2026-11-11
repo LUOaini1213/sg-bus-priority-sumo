@@ -1,0 +1,1000 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "q_major": 80.0,
+  "q_minor": 70.0,
+  "q_feed": 4250.0,
+  "queue_jump_junction": {
+    "tls": "joinedS_cluster_236310547_236310575_5726003413_5726003414_#2more_cluster_236320394_236320583_5726003418",
+    "name": "Lavender Street",
+    "bus_delay_mean_s": 22.14931629581629,
+    "stop_line_m": 1517.7099999999998,
+    "approach": "779447130#1_s1",
+    "bus_only_through_connection_added": true,
+    "kerb_links": [
+      5,
+      6
+    ],
+    "through_links": [
+      6,
+      8,
+      9,
+      10
+    ],
+    "inserted_before_phase": 4,
+    "head_start_s": 6,
+    "cycle_s": 126.0
+  },
+  "runs": {
+    "teleports_total": 119,
+    "cars_not_inserted_total": 27822,
+    "buses_incomplete_total": 25
+  },
+  "occupancy_central": {
+    "bus": 40,
+    "car": 1.3
+  },
+  "schemes": {
+    "no_bus_lane": {
+      "label": "Counterfactual: no bus lane",
+      "role": "counterfactual"
+    },
+    "baseline": {
+      "label": "Baseline: existing part-day bus lane (LTA markings)",
+      "role": "baseline"
+    },
+    "bus_lane_extended": {
+      "label": "(b) Bus lane extended over the corridor",
+      "role": "scheme"
+    },
+    "tsp": {
+      "label": "(c) Transit signal priority",
+      "role": "scheme"
+    },
+    "bus_lane_extended_tsp": {
+      "label": "(b)+(c) Extended bus lane with TSP",
+      "role": "scheme"
+    },
+    "queue_jump": {
+      "label": "(d) Queue jump with bus head start at the worst junction",
+      "role": "scheme"
+    }
+  },
+  "results": {
+    "no_bus_lane": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 310.7796773487083,
+        "sd_over_seeds": 17.117374232636713,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 17.91784232739524,
+          "lo": 7.714293425118832,
+          "hi": 28.121391229671644,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 6.118189598208069
+        }
+      },
+      "bus_tt_p90_s": {
+        "mean": 369.53,
+        "sd_over_seeds": 56.77562579320924,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 35.50500000000001,
+          "lo": 3.6631970296476517,
+          "hi": 67.34680297035237,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 10.62944390389939
+        }
+      },
+      "bus_tt_sd_s": {
+        "mean": 43.091236876209095,
+        "sd_over_seeds": 25.571910110093185,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 8.539774469097804,
+          "lo": -5.65266961204558,
+          "hi": 22.732218550241186,
+          "share_lower": 0.4,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 24.716101357666915
+        }
+      },
+      "bus_running_time_mean_s": {
+        "mean": 251.92344151547073,
+        "sd_over_seeds": 16.865272629736847,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 17.93335761314308,
+          "lo": 7.744285033741923,
+          "hi": 28.122430192544236,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 7.664152819667705
+        }
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 166.51603581376702,
+        "sd_over_seeds": 13.703307775231956,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.6073142171666646,
+          "lo": -4.949679486313989,
+          "hi": 6.164307920647318,
+          "share_lower": 0.3,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.3660532196995237
+        }
+      },
+      "car_delay_veh_h": {
+        "mean": 1229.7819334722228,
+        "sd_over_seeds": 84.50639289869284,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -111.42665458333377,
+          "lo": -119.58850401675738,
+          "hi": -103.26480514991016,
+          "share_lower": 1.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -8.307928802102037
+        }
+      },
+      "bus_delay_veh_h": {
+        "mean": 13.12111347222222,
+        "sd_over_seeds": 0.45684072077204263,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.432845694444444,
+          "lo": 0.210527650518169,
+          "hi": 0.655163738370719,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 3.411385242062179
+        }
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 69.70055680555554,
+        "sd_over_seeds": 9.188250405589248,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -0.17372513888888577,
+          "lo": -4.057462295087709,
+          "hi": 3.710012017309938,
+          "share_lower": 0.4,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.24862529396300231
+        }
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 11.381466805555558,
+        "sd_over_seeds": 0.5662159272377418,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -0.25065513888888835,
+          "lo": -0.3963324073655381,
+          "hi": -0.10497787041223863,
+          "share_lower": 0.85,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -2.154853087734367
+        }
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 242.21130333333335,
+        "sd_over_seeds": 11.909573754070973,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -2.208773888888936,
+          "lo": -6.210334284858861,
+          "hi": 1.7927865070809887,
+          "share_lower": 0.55,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.9036794006413659
+        }
+      },
+      "person_delay_h": {
+        "mean": 2123.5610524027784,
+        "sd_over_seeds": 110.96903111280616,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -127.54082318055616,
+          "lo": -139.47969701070585,
+          "hi": -115.60194935040646,
+          "share_lower": 1.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -5.665706406446235
+        }
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share_lower": 0.0,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": NaN
+        }
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 83.97614999999999,
+        "sd_over_seeds": 8.892370440735311,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -2.3598249999999945,
+          "lo": -6.627721620421431,
+          "hi": 1.9080716204214418,
+          "share_lower": 0.7,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -2.733304395994834
+        }
+      }
+    },
+    "baseline": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 292.861835021313,
+        "sd_over_seeds": 20.90165393745064
+      },
+      "bus_tt_p90_s": {
+        "mean": 334.02500000000003,
+        "sd_over_seeds": 61.20045471967293
+      },
+      "bus_tt_sd_s": {
+        "mean": 34.55146240711129,
+        "sd_over_seeds": 26.18319120198162
+      },
+      "bus_running_time_mean_s": {
+        "mean": 233.99008390232765,
+        "sd_over_seeds": 20.69216353032583
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 165.90872159660034,
+        "sd_over_seeds": 18.836383245048573
+      },
+      "car_delay_veh_h": {
+        "mean": 1341.2085880555564,
+        "sd_over_seeds": 90.16762137075024
+      },
+      "bus_delay_veh_h": {
+        "mean": 12.688267777777778,
+        "sd_over_seeds": 0.496730649784356
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 69.87428194444445,
+        "sd_over_seeds": 13.973230496349537
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 11.632121944444446,
+        "sd_over_seeds": 0.6085977334313964
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 244.4200772222223,
+        "sd_over_seeds": 16.453149100871823
+      },
+      "person_delay_h": {
+        "mean": 2251.1018755833347,
+        "sd_over_seeds": 119.08333882766755
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 86.33597499999999,
+        "sd_over_seeds": 10.534021813397366
+      }
+    },
+    "bus_lane_extended": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 300.7372341227849,
+        "sd_over_seeds": 25.13742842854624,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 7.875399101471899,
+          "lo": -1.6139803706188172,
+          "hi": 17.364778573562617,
+          "share_lower": 0.3,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 2.689117583688825
+        }
+      },
+      "bus_tt_p90_s": {
+        "mean": 358.49999999999994,
+        "sd_over_seeds": 92.07766172896487,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 24.474999999999987,
+          "lo": -13.054186215339264,
+          "hi": 62.00418621533924,
+          "share_lower": 0.35,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 7.3272958610882135
+        }
+      },
+      "bus_tt_sd_s": {
+        "mean": 47.899944863943276,
+        "sd_over_seeds": 37.037471012357486,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 13.348482456831974,
+          "lo": -1.9166820047735715,
+          "hi": 28.613646918437517,
+          "share_lower": 0.5,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 38.63362511129092
+        }
+      },
+      "bus_running_time_mean_s": {
+        "mean": 241.86330000269214,
+        "sd_over_seeds": 25.07081081589967,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 7.873216100364483,
+          "lo": -1.6293233801993852,
+          "hi": 17.375755580928352,
+          "share_lower": 0.3,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 3.364764852022931
+        }
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 174.321244106354,
+        "sd_over_seeds": 24.325690857395223,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 8.412522509753654,
+          "lo": 3.7565031138962484,
+          "hi": 13.06854190561106,
+          "share_lower": 0.2,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 5.070572799788257
+        }
+      },
+      "car_delay_veh_h": {
+        "mean": 1343.2095711111112,
+        "sd_over_seeds": 89.82493915584706,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 2.0009830555552868,
+          "lo": -4.8026984658219565,
+          "hi": 8.804664576932531,
+          "share_lower": 0.5,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.14919253227089474
+        }
+      },
+      "bus_delay_veh_h": {
+        "mean": 12.714285555555557,
+        "sd_over_seeds": 0.5560028389734686,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.026017777777778937,
+          "lo": -0.1583017517944615,
+          "hi": 0.21033730735001938,
+          "share_lower": 0.65,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.20505382006003206
+        }
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 75.66903680555556,
+        "sd_over_seeds": 18.374785648681215,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 5.794754861111119,
+          "lo": 1.9858756776374706,
+          "hi": 9.603634044584766,
+          "share_lower": 0.25,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 8.293115435115888
+        }
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 10.294403194444445,
+        "sd_over_seeds": 0.5056970988768269,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -1.3377187499999998,
+          "lo": -1.4871750442175327,
+          "hi": -1.188262455782467,
+          "share_lower": 1.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -11.500212569890579
+        }
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 249.07943347222218,
+        "sd_over_seeds": 21.13888020011039,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 4.659356249999902,
+          "lo": 0.6740933567699132,
+          "hi": 8.644619143229892,
+          "share_lower": 0.3,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 1.9062903109075144
+        }
+      },
+      "person_delay_h": {
+        "mean": 2254.743864666668,
+        "sd_over_seeds": 125.39290293847212,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 3.641989083333101,
+          "lo": -9.002420035610129,
+          "hi": 16.28639820227633,
+          "share_lower": 0.5,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.16178695077446645
+        }
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share_lower": 0.0,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": NaN
+        }
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 71.09939999999999,
+        "sd_over_seeds": 9.4977343747144,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -15.236574999999998,
+          "lo": -20.568304607288088,
+          "hi": -9.90484539271191,
+          "share_lower": 0.9,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -17.648002469422515
+        }
+      }
+    },
+    "tsp": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 290.176844461284,
+        "sd_over_seeds": 19.408846434884016,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -2.6849905600289814,
+          "lo": -10.360585585480035,
+          "hi": 4.990604465422072,
+          "share_lower": 0.65,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.9168113557144129
+        }
+      },
+      "bus_tt_p90_s": {
+        "mean": 335.465,
+        "sd_over_seeds": 50.15981065816693,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 1.4399999999999948,
+          "lo": -14.82430177455662,
+          "hi": 17.70430177455661,
+          "share_lower": 0.55,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.431105456178412
+        }
+      },
+      "bus_tt_sd_s": {
+        "mean": 50.36636860220613,
+        "sd_over_seeds": 28.281910712101947,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 15.81490619509484,
+          "lo": 4.666136464436521,
+          "hi": 26.963675925753158,
+          "share_lower": 0.3,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 45.77203132171871
+        }
+      },
+      "bus_running_time_mean_s": {
+        "mean": 231.28103870058945,
+        "sd_over_seeds": 19.679556669057142,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -2.709045201738185,
+          "lo": -10.378257971447663,
+          "hi": 4.960167567971293,
+          "share_lower": 0.65,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -1.1577606865037144
+        }
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 173.06669445419698,
+        "sd_over_seeds": 11.66451574383336,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 7.157972857596607,
+          "lo": 1.021236331826704,
+          "hi": 13.29470938336651,
+          "share_lower": 0.15,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 4.3144042029333
+        }
+      },
+      "car_delay_veh_h": {
+        "mean": 1343.9069287500004,
+        "sd_over_seeds": 86.96361691165346,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 2.698340694444016,
+          "lo": -6.226114124154768,
+          "hi": 11.6227955130428,
+          "share_lower": 0.35,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.20118725144430266
+        }
+      },
+      "bus_delay_veh_h": {
+        "mean": 12.826426805555556,
+        "sd_over_seeds": 0.5409159398112651,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.1381590277777783,
+          "lo": -0.03810272234325082,
+          "hi": 0.3144207778988074,
+          "share_lower": 0.4,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 1.0888722574073495
+        }
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 73.37290250000001,
+        "sd_over_seeds": 8.659383835590244,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 3.4986205555555614,
+          "lo": -0.8817499863055005,
+          "hi": 7.878991097416623,
+          "share_lower": 0.25,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 5.007021837215071
+        }
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 12.505408472222223,
+        "sd_over_seeds": 1.1426605294224086,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.8732865277777782,
+          "lo": 0.5388780145862515,
+          "hi": 1.2076950409693048,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 7.507542750571515
+        }
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 248.28007902777776,
+        "sd_over_seeds": 10.438712737003423,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 3.8600018055555068,
+          "lo": -0.7992681010458447,
+          "hi": 8.519271712156858,
+          "share_lower": 0.3,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 1.5792490737354716
+        }
+      },
+      "person_delay_h": {
+        "mean": 2260.1360795972228,
+        "sd_over_seeds": 114.56438458397919,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 9.034204013888324,
+          "lo": -3.0959675796044444,
+          "hi": 21.164375607381093,
+          "share_lower": 0.4,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.40132364118558467
+        }
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share_lower": 0.0,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": NaN
+        }
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 86.04199999999999,
+        "sd_over_seeds": 12.296595440244936,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -0.29397499999999893,
+          "lo": -4.435399937058721,
+          "hi": 3.847449937058723,
+          "share_lower": 0.55,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.3405011642018327
+        }
+      }
+    },
+    "bus_lane_extended_tsp": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 282.77075348307505,
+        "sd_over_seeds": 20.659572458400493,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -10.091081538237978,
+          "lo": -24.005192580820548,
+          "hi": 3.823029504344591,
+          "share_lower": 0.8,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -3.4456799526314494
+        }
+      },
+      "bus_tt_p90_s": {
+        "mean": 337.53999999999996,
+        "sd_over_seeds": 86.38355959568378,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 3.514999999999992,
+          "lo": -47.28674500647219,
+          "hi": 54.316745006472175,
+          "share_lower": 0.7,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 1.0523164433799652
+        }
+      },
+      "bus_tt_sd_s": {
+        "mean": 40.48037556465089,
+        "sd_over_seeds": 34.68942783774163,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 5.928913157539608,
+          "lo": -14.966204648990576,
+          "hi": 26.82403096406979,
+          "share_lower": 0.45,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 17.1596590838347
+        }
+      },
+      "bus_running_time_mean_s": {
+        "mean": 223.8898684135724,
+        "sd_over_seeds": 21.199428262728773,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -10.100215488755222,
+          "lo": -23.982171638528662,
+          "hi": 3.781740661018219,
+          "share_lower": 0.8,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -4.316514324158836
+        }
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 170.87534793662752,
+        "sd_over_seeds": 13.457416484157157,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 4.9666263400271955,
+          "lo": -2.402451416248316,
+          "hi": 12.335704096302706,
+          "share_lower": 0.35,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 2.993589663178351
+        }
+      },
+      "car_delay_veh_h": {
+        "mean": 1340.2056352777781,
+        "sd_over_seeds": 91.88594154037347,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -1.00295277777808,
+          "lo": -9.889300554038131,
+          "hi": 7.883394998481971,
+          "share_lower": 0.35,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.07477977599534828
+        }
+      },
+      "bus_delay_veh_h": {
+        "mean": 12.515725138888891,
+        "sd_over_seeds": 0.4348774692165504,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -0.17254263888888638,
+          "lo": -0.4594482055041308,
+          "hi": 0.11436292772635803,
+          "share_lower": 0.7,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -1.359859690154693
+        }
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 71.73678749999999,
+        "sd_over_seeds": 9.0122992521623,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 1.8625055555555576,
+          "lo": -3.2849709849720705,
+          "hi": 7.009982096083186,
+          "share_lower": 0.4,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 2.6655094030681874
+        }
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 11.589768194444444,
+        "sd_over_seeds": 1.2183173565282146,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -0.04235375000000001,
+          "lo": -0.5688749688920681,
+          "hi": 0.48416746889206813,
+          "share_lower": 0.55,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.36411026468158986
+        }
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 245.52218500000004,
+        "sd_over_seeds": 10.953739802526185,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 1.1021077777777393,
+          "lo": -4.52973566781029,
+          "hi": 6.733951223365769,
+          "share_lower": 0.45,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 0.45090722100366987
+        }
+      },
+      "person_delay_h": {
+        "mean": 2242.8963314166676,
+        "sd_over_seeds": 119.10279574312013,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -8.205544166666936,
+          "lo": -23.62453094715447,
+          "hi": 7.213442613820597,
+          "share_lower": 0.65,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -0.36451234196323384
+        }
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share_lower": 0.0,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": NaN
+        }
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 70.46397499999999,
+        "sd_over_seeds": 8.29534326321734,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -15.871999999999991,
+          "lo": -21.344611146593042,
+          "hi": -10.39938885340694,
+          "share_lower": 0.9,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": -18.383993462748293
+        }
+      }
+    },
+    "queue_jump": {
+      "n_seeds": 20,
+      "bus_tt_mean_s": {
+        "mean": 307.07462559305526,
+        "sd_over_seeds": 14.611950555407255,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 14.212790571742298,
+          "lo": 5.1467555514442775,
+          "hi": 23.27882559204032,
+          "share_lower": 0.05,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 4.8530702440992
+        }
+      },
+      "bus_tt_p90_s": {
+        "mean": 360.18500000000006,
+        "sd_over_seeds": 49.38464789151008,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 26.160000000000025,
+          "lo": -5.85647560382121,
+          "hi": 58.17647560382126,
+          "share_lower": 0.05,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 7.831749120574814
+        }
+      },
+      "bus_tt_sd_s": {
+        "mean": 45.35032507433679,
+        "sd_over_seeds": 22.92509896075768,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 10.798862667225487,
+          "lo": -1.8507955789151822,
+          "hi": 23.448520913366156,
+          "share_lower": 0.05,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": 31.25443010193081
+        }
+      },
+      "bus_running_time_mean_s": {
+        "mean": 248.1920724050858,
+        "sd_over_seeds": 14.6676422100099,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 14.201988502758152,
+          "lo": 5.164445425250786,
+          "hi": 23.239531580265517,
+          "share_lower": 0.05,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 6.0694830592421
+        }
+      },
+      "car_corridor_tt_mean_s": {
+        "mean": 202.2709115410663,
+        "sd_over_seeds": 26.724339573850404,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 36.36218994446594,
+          "lo": 28.76382538375337,
+          "hi": 43.96055450517851,
+          "share_lower": 0.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 21.916985191941272
+        }
+      },
+      "car_delay_veh_h": {
+        "mean": 1363.387729861112,
+        "sd_over_seeds": 85.50874576914536,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 22.17914180555548,
+          "lo": 15.536266620296733,
+          "hi": 28.82201699081423,
+          "share_lower": 0.1,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 1.6536683408589035
+        }
+      },
+      "bus_delay_veh_h": {
+        "mean": 13.295755,
+        "sd_over_seeds": 0.4003200037613261,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.6074872222222242,
+          "lo": 0.39199976237017786,
+          "hi": 0.8229746820742705,
+          "share_lower": 0.05,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 4.787786897799986
+        }
+      },
+      "car_delay_corridor_sb_veh_h": {
+        "mean": 95.43808583333333,
+        "sd_over_seeds": 19.188523465104918,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 25.56380388888889,
+          "lo": 19.71584938631774,
+          "hi": 31.411758391460044,
+          "share_lower": 0.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 36.58542625055399
+        }
+      },
+      "car_delay_side_roads_veh_h": {
+        "mean": 13.31118013888889,
+        "sd_over_seeds": 0.5215570757434136,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 1.6790581944444454,
+          "lo": 1.469157269145981,
+          "hi": 1.8889591197429096,
+          "share_lower": 0.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 14.434668089482761
+        }
+      },
+      "car_delay_all_edges_veh_h": {
+        "mean": 274.51093513888895,
+        "sd_over_seeds": 21.909937850304512,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 30.090857916666646,
+          "lo": 24.025127403884774,
+          "hi": 36.15658842944852,
+          "share_lower": 0.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 12.311123643623025
+        }
+      },
+      "person_delay_h": {
+        "mean": 2304.2342488194454,
+        "sd_over_seeds": 114.21088653277525,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 53.132373236111086,
+          "lo": 43.22456385417715,
+          "hi": 63.04018261804502,
+          "share_lower": 0.0,
+          "ci_excludes_zero": true,
+          "pct_of_baseline": 2.360282926881854
+        }
+      },
+      "side_road_spillback_share_max": {
+        "mean": 0.0,
+        "sd_over_seeds": 0.0,
+        "vs_baseline": {
+          "n": 20,
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share_lower": 0.0,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": NaN
+        }
+      },
+      "side_road_p95_queue_m_max": {
+        "mean": 81.27719999999997,
+        "sd_over_seeds": 14.684522710018618,
+        "vs_baseline": {
+          "n": 20,
+          "mean": -5.0587750000000025,
+          "lo": -10.326651695924548,
+          "hi": 0.2091016959245433,
+          "share_lower": 0.7,
+          "ci_excludes_zero": false,
+          "pct_of_baseline": -5.8594056533212555
+        }
+      }
+    }
+  }
+}

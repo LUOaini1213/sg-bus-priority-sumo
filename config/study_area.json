@@ -1,0 +1,6 @@
+{
+  "name": "Bendemeer Road southbound (MOM Services Centre to Jalan Besar)",
+  "bbox_swne": [1.3100, 103.8565, 1.3290, 103.8715],
+  "network_boundary_swne": [1.3100, 103.8565, 1.3279, 103.8715],
+  "note": "bbox_swne: OpenStreetMap download and lane-marking subset, about 300 m of side road around the corridor chosen in outputs/corridor/choice.json. network_boundary_swne: the SUMO network is cropped 120 m further south at the north edge, which leaves out the Jalan Toa Payoh / MacPherson Road / Upper Serangoon Road junction cluster: in trial runs its OSM-derived lane connections produced most of the model's teleports (wrong-lane and yield deadlocks). The corridor's upstream junction with Jalan Kolam Ayer stays inside."
+}

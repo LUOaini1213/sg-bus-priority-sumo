@@ -1,0 +1,37 @@
+{
+  "corridor_end_stop": "07329",
+  "bus_lane_hours_simulated": "Weekday AM peak; the simulated 07:30-08:45 window lies inside LTA's part-day bus lane hours (Mon-Fri 07:30-09:30 and 17:00-20:00).",
+  "markings": {
+    "lateral_tolerance_m": 12.0,
+    "angle_tolerance_deg": 30.0,
+    "merge_gap_m": 15.0,
+    "min_interval_m": 20.0
+  },
+  "extended_bus_lane": {
+    "min_lanes": 4,
+    "break_before_left_turn_m": 30.0,
+    "start": "first corridor edge with at least min_lanes lanes",
+    "end": "stop line of the Lavender Street junction",
+    "note": "Design rule of this study (not an LTA rule): a bus lane only where the carriageway keeps at least three general lanes, and a 30 m dashed break before every junction where the kerb lane carries a left turn, so that left-turning traffic can enter it, as at the existing breaks."
+  },
+  "tsp": {
+    "detect_m": 150.0,
+    "max_extension_s": 15,
+    "min_green_s": 8,
+    "early_green": true,
+    "green_extension": true,
+    "note": "Active priority for corridor buses on the southbound corridor at signalised junctions only (not at mid-block pedestrian crossings). One request per signal cycle."
+  },
+  "queue_jump": {
+    "head_start_s": 6,
+    "junction": "the corridor junction with the largest mean bus delay in the baseline (outputs/results/junction_bus_delay.csv)"
+  },
+  "schemes": {
+    "no_bus_lane": {"bus_lane": "none", "tsp": false, "queue_jump": false, "label": "Counterfactual: no bus lane", "role": "counterfactual"},
+    "baseline": {"bus_lane": "existing", "tsp": false, "queue_jump": false, "label": "Baseline: existing part-day bus lane (LTA markings)", "role": "baseline"},
+    "bus_lane_extended": {"bus_lane": "extended", "tsp": false, "queue_jump": false, "label": "(b) Bus lane extended over the corridor", "role": "scheme"},
+    "tsp": {"bus_lane": "existing", "tsp": true, "queue_jump": false, "label": "(c) Transit signal priority", "role": "scheme"},
+    "bus_lane_extended_tsp": {"bus_lane": "extended", "tsp": true, "queue_jump": false, "label": "(b)+(c) Extended bus lane with TSP", "role": "scheme"},
+    "queue_jump": {"bus_lane": "existing", "tsp": false, "queue_jump": true, "label": "(d) Queue jump with bus head start at the worst junction", "role": "scheme"}
+  }
+}

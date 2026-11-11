@@ -1,0 +1,44 @@
+{
+  "corridor_length_m": 1681.9,
+  "corridor_edges": 31,
+  "existing_bus_lane_m": 368.7,
+  "existing_bus_lane_stretches": [
+    [
+      300.7,
+      379.3
+    ],
+    [
+      445.3,
+      551.1
+    ],
+    [
+      739.1,
+      779.6
+    ],
+    [
+      974.8,
+      1038.0
+    ],
+    [
+      1075.2,
+      1155.7
+    ]
+  ],
+  "existing_dashed_breaks_A1_m": 448.5,
+  "extended_bus_lane_m": 1182.6,
+  "extended_bus_lane_stretches": [
+    [
+      255.3,
+      1155.7
+    ],
+    [
+      1185.6,
+      1265.8
+    ],
+    [
+      1295.8,
+      1497.9
+    ]
+  ],
+  "markings_source": "data/lta/bus_lane_markings.geojson (LTA Lane Marking, data.gov.sg)"
+}

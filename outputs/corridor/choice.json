@@ -1,0 +1,195 @@
+{
+  "monitor_repository": "LUOaini1213/sg-bus-network-monitor",
+  "monitor_commit": "afe1a35fc3b56e6cc36a5c9f71f5e9846de87b0c",
+  "rule": {
+    "max_km": 2.0,
+    "top_k": 10,
+    "stable_rank": 3,
+    "stable_min_mornings": 5,
+    "min_match": 0.75,
+    "note": "Fixed before the corridor ranking was computed. stable_min_mornings = 5 of 6 tolerates the thin 16 October morning (4 snapshots, all from 08:37)."
+  },
+  "mornings": [
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23"
+  ],
+  "n_screen_links": 3378,
+  "corridors_ranked": 10,
+  "median_pairwise_kendall_tau_corridor_scores": 0.28888888888888886,
+  "min_pairwise_kendall_tau_corridor_scores": -0.022222222222222223,
+  "chosen": {
+    "corridor_rank": 1,
+    "road": "Bendemeer Rd",
+    "from_stop_desc": "MOM Svcs Ctr",
+    "to_stop_desc": "Hoa Nam Bldg",
+    "stops": [
+      "60179",
+      "60159",
+      "60139",
+      "60119",
+      "60099",
+      "07329"
+    ],
+    "links": 5,
+    "km": 1.8,
+    "score_bus_h_lost_per_h": 1.4585794191692598,
+    "match_ratio_km_weighted": 0.8928420374032318,
+    "daily_ranks": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "mornings_in_top_stable_rank": 6,
+    "link_screen_ranks": [
+      315,
+      27,
+      9,
+      14,
+      73
+    ],
+    "best_link_screen_rank": 9
+  },
+  "alternatives": [
+    {
+      "corridor_rank": 2,
+      "road": "Yio Chu Kang Rd",
+      "from": "Blk 988B",
+      "to": "Aft Phillips Ave",
+      "km": 2.0,
+      "score": 1.0651796976142596,
+      "worst_daily_rank": 6,
+      "stable": true,
+      "match_ratio_km_weighted": 0.875826503053118
+    },
+    {
+      "corridor_rank": 3,
+      "road": "Queensway",
+      "from": "Queenstown Polyclinic",
+      "to": "Alexandra Ctrl",
+      "km": 1.8,
+      "score": 0.9896378536269255,
+      "worst_daily_rank": 10,
+      "stable": false,
+      "match_ratio_km_weighted": 0.7203185300769452
+    },
+    {
+      "corridor_rank": 4,
+      "road": "Tampines Ave 7",
+      "from": "Blk 423",
+      "to": "Blk 149A",
+      "km": 1.9,
+      "score": 0.9589848036209702,
+      "worst_daily_rank": 10,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9720270489792272
+    },
+    {
+      "corridor_rank": 5,
+      "road": "C'wealth Ave West",
+      "from": "Aft Clementi Fire Stn",
+      "to": "Sch of Science & Tech",
+      "km": 1.9,
+      "score": 0.9450600558515302,
+      "worst_daily_rank": 8,
+      "stable": false,
+      "match_ratio_km_weighted": 0.902471704923888
+    },
+    {
+      "corridor_rank": 6,
+      "road": "Jurong East Ave 1",
+      "from": "Blk 239",
+      "to": "Opp Jurong Polyclinic",
+      "km": 1.8,
+      "score": 0.9404568962172652,
+      "worst_daily_rank": 7,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9304278228545865
+    },
+    {
+      "corridor_rank": 7,
+      "road": "Yishun Ave 2",
+      "from": "Blk 220",
+      "to": "Opp Khatib Stn",
+      "km": 1.9,
+      "score": 0.9148530240697631,
+      "worst_daily_rank": 10,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9348534134654805
+    },
+    {
+      "corridor_rank": 8,
+      "road": "Orchard Rd",
+      "from": "Orchard Stn/Lucky Plaza",
+      "to": "Bencoolen Stn Exit B",
+      "km": 1.9,
+      "score": 0.8761604844016206,
+      "worst_daily_rank": 9,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9348335677182232
+    },
+    {
+      "corridor_rank": 9,
+      "road": "S'goon Rd",
+      "from": "Aft Farrer Pk Stn Exit G",
+      "to": "Aft Moonstone Lane",
+      "km": 2.0,
+      "score": 0.8755941704927057,
+      "worst_daily_rank": 10,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9657516999519054
+    },
+    {
+      "corridor_rank": 10,
+      "road": "Ang Mo Kio Ave 5",
+      "from": "Opp Ang Mo Kio Linear Pk",
+      "to": "Blk 538",
+      "km": 2.0,
+      "score": 0.8350915059147421,
+      "worst_daily_rank": 10,
+      "stable": false,
+      "match_ratio_km_weighted": 0.9853240406499293
+    }
+  ],
+  "link_level_stable_seeds": [
+    {
+      "screen_rank": 1,
+      "from_stop": "72019",
+      "to_stop": "83119",
+      "from_RoadName": "Jln Eunos",
+      "from_Description": "Opp Blk 322",
+      "to_Description": "Opp Blk 16",
+      "link_km": 0.6999999999999993,
+      "bus_h_lost_per_h": 0.4902749578890803,
+      "match_ratio": 0.5219260554579392
+    },
+    {
+      "screen_rank": 3,
+      "from_stop": "59041",
+      "to_stop": "59051",
+      "from_RoadName": "Yishun Ave 2",
+      "from_Description": "Bef Khatib Stn",
+      "to_Description": "Blk 790",
+      "link_km": 0.3999999999999986,
+      "bus_h_lost_per_h": 0.4618749786549022,
+      "match_ratio": 0.9300066129457711
+    },
+    {
+      "screen_rank": 6,
+      "from_stop": "98019",
+      "to_stop": "76249",
+      "from_RoadName": "Loyang Ave",
+      "from_Description": "Opp Blk 149A",
+      "to_Description": "Blk 370",
+      "link_km": 0.6000000000000001,
+      "bus_h_lost_per_h": 0.44348204775682015,
+      "match_ratio": 1.0
+    }
+  ]
+}

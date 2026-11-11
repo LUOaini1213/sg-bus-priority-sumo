@@ -1,0 +1,25 @@
+scheme,approach,name,group,length_m,mean_queue_m,p95_queue_m,spillback_share,seeds
+baseline,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,49.5062,86.3360,0.0000,20
+baseline,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,16.4748,38.7526,0.0000,20
+baseline,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,29.3262,52.3337,0.0000,20
+baseline,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,27.0005,46.5362,0.0000,20
+bus_lane_extended,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,39.5954,71.0941,0.0000,20
+bus_lane_extended,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,16.3057,40.2149,0.0000,20
+bus_lane_extended,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,29.5593,51.9588,0.0000,20
+bus_lane_extended,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,27.4356,46.4433,0.0000,20
+bus_lane_extended_tsp,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,38.7790,70.4640,0.0000,20
+bus_lane_extended_tsp,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,13.1569,35.0056,0.0000,20
+bus_lane_extended_tsp,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,30.8347,52.8943,0.0000,20
+bus_lane_extended_tsp,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,29.9951,52.6332,0.0000,20
+no_bus_lane,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,47.1519,83.9761,0.0000,20
+no_bus_lane,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,15.9004,38.3023,0.0000,20
+no_bus_lane,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,30.0452,52.5424,0.0000,20
+no_bus_lane,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,27.1683,46.5145,0.0000,20
+queue_jump,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,43.1002,81.2772,0.0000,20
+queue_jump,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,15.5267,38.3207,0.0000,20
+queue_jump,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,30.4672,54.6652,0.0000,20
+queue_jump,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,31.6830,52.6357,0.0000,20
+tsp,Boon Keng Road (NW-bound),Boon Keng Road,side_road,441.4000,45.1886,86.0420,0.0000,20
+tsp,Boon Keng Road (SE-bound),Boon Keng Road,side_road,241.9000,13.4418,36.0189,0.0000,20
+tsp,Lavender Street (NW-bound),Lavender Street,side_road,343.1000,30.6794,53.1101,0.0000,20
+tsp,Lavender Street (SE-bound),Lavender Street,side_road,204.0000,29.5734,51.3586,0.0000,20
