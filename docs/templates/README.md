@@ -13,9 +13,13 @@ priority and a queue jump with the road as it is, over {{ res.seeds | len }} pai
 
 ## What came out
 
+{{ summary_line }}
+
 {{ findings }}
 
-Intervals are 95% t-intervals of the seed-by-seed differences from the baseline. Read the numbers as a comparison
+Intervals are 95% t-intervals of the seed-by-seed differences from the baseline. "No detectable change" is about the
+mean over seeds and is not proof of no effect: a few seeds with stuck traffic (see Run health) widen
+the intervals. Read the numbers as a comparison
 between schemes inside one calibrated model, not as forecasts: the calibration and its limits are set out below.
 
 ## Choosing the corridor
@@ -60,8 +64,9 @@ are short hotspots rather than corridors; they are listed in
 ![Study corridor](docs/figures/corridor_map.png)
 
 - **Road.** A dual carriageway with {{ derived.typical_lanes }} southbound lanes over
-  {{ derived.typical_lanes_share | pct0 }} of its length, {{ lane.corridor_length_m | .0f }} m from MOM Services
-  Centre (stop {{ choice.chosen.stops.0 }}) to Hoa Nam Building on Jalan Besar (stop {{ choice.chosen.stops | last }}).
+  {{ derived.typical_lanes_share | pct0 }} of its length: {{ lane.corridor_length_m | .0f }} m of road sections,
+  {{ derived.stop_to_stop_m | .0f }} m between the first stop, MOM Services Centre ({{ choice.chosen.stops.0 }}), and the last, Hoa Nam Building
+  on Jalan Besar ({{ choice.chosen.stops | last }}).
   The network comes from OpenStreetMap (`osm_base` {{ osm.osm_base | date }}), built with SUMO netconvert for
   left-hand traffic: {{ net.edges }} edges and {{ net.traffic_lights }} signals in the study area.
 - **Signals on the corridor.** {{ derived.n_junctions }} junction signals ({{ derived.junction_names }}) and
@@ -146,7 +151,13 @@ break-even column is the bus load at which a scheme's change in person delay is 
 
 **Run health.** Over all evaluation runs: {{ res.runs.teleports_total }} teleports (SUMO removing a stuck vehicle),
 {{ res.runs.cars_not_inserted_total }} cars that never entered the network (charged a lower-bound delay up to the
-end of the run) and {{ res.runs.buses_incomplete_total }} corridor buses that did not finish (counted, not dropped).
+end of the run) and {{ res.runs.buses_incomplete_total }} corridor buses that missed a planned corridor stop: re-running those runs shows
+every one missed stop {{ derived.missed_stop_ids }}, just before a signalised crossing
+([`outputs/results/buses_missing_a_stop.csv`](outputs/results/buses_missing_a_stop.csv), from
+[`scripts/missed_stops.py`](scripts/missed_stops.py)). The bus corridor times leave out {{ derived.missed.n }} of them that
+serve the whole corridor and did reach its last stop, all slow ({{ derived.missed.by_scheme }}; the baseline mean rests on
+{{ derived.base_bus_n }} buses). Putting their times back changes no conclusion. The differences in mean bus corridor
+time (s) become: {{ derived.missed.text }}.
 
 ## Calibration
 
@@ -239,10 +250,13 @@ Method); and the fit is to the medians of {{ choice.mornings | len }} mornings, 
   not divert when a scheme slows it, and no one switches to the bus.
 - The demand pattern is synthetic and fitted to speeds only; the signal plans are assumptions, not GLIDE.
 - At the chosen calibration point the Woodsville Tunnel inflow is more than its boundary entries can take: in the
-  baseline about {{ derived.base_not_inserted_cars | .0f }} cars per run never enter the network, and the lower-bound
-  delay charged to them is {{ derived.base_not_inserted_share | pct0 }} of the general-traffic delay
-  ({{ derived.base_not_inserted_delay | .0f }} of {{ derived.base_car_delay | .0f }} veh-h). Differences in
-  general-traffic delay between schemes are therefore partly differences in that boundary queue.
+  baseline about {{ derived.base_not_inserted_cars | .0f }} cars per run never enter the network (charged a lower-bound
+  {{ derived.base_not_inserted_delay | .0f }} veh-h), and many more enter late. The delay on the modelled roads in the measured hour is
+  {{ derived.base_on_road_delay | .0f }} veh-h, {{ derived.base_on_road_share | pct0 }} of the {{ derived.base_car_delay | ,.0f }} veh-h of general-traffic delay. Differences in
+  general-traffic and person delay between schemes can therefore be mostly differences in that boundary queue, as
+  they are for the counterfactual.
+- Only scheme (d) changes the cycle at its junction ({{ res.queue_jump_junction.cycle_s | .0f }} s against {{ asm.signals.max_cycle_s }} s at the other signals), so that
+  signal drifts against its neighbours. Its result mixes the head start with that drift; they were not tested apart.
 - One demand level, {{ res.seeds | len }} seeds per scheme and a single measured hour; no sensitivity runs on the
   signal cycle, dwell constants or demand pattern were made, to keep the batches short.
 - Dwell parameters are assumptions; alightings are not modelled; stops are on the kerb lane, not in bays, so a
@@ -283,12 +297,13 @@ survivors: {{ qa.mutation.killed }} of {{ qa.mutation.valid }} ([`outputs/qa/mut
 {{ mutation_survivors }}
 
 GitHub Actions runs the tests on the committed data without downloading any
-([`.github/workflows/ci.yml`](.github/workflows/ci.yml)); the workflow has not been run, because this repository has
-not been pushed.
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and runs only short simulations: the calibration grid and the
+evaluation runs are not repeated there.
 
 ## Sources and licences
 
 Every external input, rule and reference, with retrieval dates: [`docs/sources.md`](docs/sources.md). Code: MIT
-([`LICENSE`](LICENSE)). Map data (c) OpenStreetMap contributors, ODbL. Contains information from LTA DataMall and from
+([`LICENSE`](LICENSE)); data keeps its own licence
+([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Map data (c) OpenStreetMap contributors, ODbL. Contains information from LTA DataMall and from
 LTA Lane Marking (GEOJSON) on data.gov.sg, made available under the terms of the Singapore Open Data Licence; this
 study does not imply LTA's endorsement.

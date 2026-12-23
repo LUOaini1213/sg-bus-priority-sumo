@@ -56,3 +56,35 @@ def test_figures_and_result_files_linked_from_the_readme_exist():
         if target.startswith("http"):
             continue
         assert (ROOT / target).exists(), target
+
+
+def test_baseline_bus_speed_uses_the_stop_to_stop_distance():
+    """Bus time runs from leaving the first stop to arriving at the last; the road sections are longer than that."""
+    d = report.load_data()
+    rows = {r["stop"]: float(r["chainage_m"]) for r in report._csv(report.OUT / "network" / "corridor_stops_signals.csv")}
+    dist = rows["07329"] - rows["60179"]
+    assert dist < d["lane"]["corridor_length_m"]
+    mean = d["res"]["results"]["baseline"]["bus_tt_mean_s"]["mean"]
+    assert d["derived"]["baseline_bus_kmh"] == pytest.approx(3.6 * dist / mean)
+    assert f"{3.6 * dist / mean:.1f} km/h with dwell" in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_summary_line_follows_the_intervals():
+    d = report.load_data()
+    assert "No scheme tested made buses measurably faster" in report.summary_line(d)
+    iv = d["res"]["results"]["tsp"]["bus_tt_mean_s"]["vs_baseline"]
+    iv.update(lo=-9.0, hi=-1.0)
+    line = report.summary_line(d)
+    assert "faster buses on average than on the road as it is: (c) Transit signal priority." in line
+    assert "No scheme" not in line
+
+
+def test_hidden_costs_lists_only_intervals_above_zero():
+    d = report.load_data()
+    text = report.hidden_costs(d["res"], d["derived"])
+    assert "(b) Bus lane extended over the corridor: car time through the four-lane section" in text
+    assert "no detectable change" not in text and "(b)+(c)" not in text
+    for k in ("bus_lane_extended", "tsp"):
+        for m in ("car_corridor_tt_mean_s", "car_delay_all_edges_veh_h", "bus_tt_sd_s"):
+            d["res"]["results"][k][m]["vs_baseline"]["lo"] = -1.0
+    assert report.hidden_costs(d["res"], d["derived"]) == ""

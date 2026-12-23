@@ -108,6 +108,11 @@ MUTANTS = [
     ("calibrate.py", 'sort_values(["all_rmse", "q_major", "q_minor", "q_feed"])',
      'sort_values(["all_bias", "q_major", "q_minor", "q_feed"])', "calibration by bias"),
     ("report.py", 'return f"{100 * value:.1f}%"', 'return f"{value:.1f}%"', "percent format"),
+    ("report.py", '3.6 * out["stop_to_stop_m"] / base', '3.6 * d["lane"]["corridor_length_m"] / base',
+     "bus speed over the road sections instead of stop to stop"),
+    ("report.py", 'lambda x: x["hi"] < 0', 'lambda x: x["mean"] < 0', "a gain claimed although the interval spans zero"),
+    ("report.py", "+ sum(extra)) / (n + len(extra))", "+ sum(extra)) / n", "buses put back without counting them"),
+    ("report.py", '["vs_baseline"]["lo"] > 0]', '["vs_baseline"]["mean"] > 0]', "a cost listed although the interval spans zero"),
     ("report.py", '    text = re.sub(r"`[^`]*`", "", text)\n', "", "code spans not stripped in the digit check"),
 ]
 
