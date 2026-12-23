@@ -21,6 +21,7 @@ priority and a queue jump with the road as it is, over 20 paired random seeds.
 - **(b)+(c) Extended bus lane with TSP.** Mean bus corridor time: no detectable change (-10.1 s, 95% CI -24.0 to +3.8 s); shorter in 16 of 20 seeds. P90: no detectable change (+3.5 s, 95% CI -47.3 to +54.3 s). General-traffic delay: no detectable change (-1.00 veh-h, 95% CI -9.89 to +7.88 veh-h). Person delay at the central occupancy: no detectable change (-8.2 person-h, 95% CI -23.6 to +7.2 person-h).
 - **(d) Queue jump with bus head start at the worst junction.** Mean bus corridor time: 14.2 s more (95% CI +5.1 to +23.3 s); shorter in 1 of 20 seeds. P90: no detectable change (+26.2 s, 95% CI -5.9 to +58.2 s). General-traffic delay: 22.18 veh-h more (95% CI +15.54 to +28.82 veh-h). Person delay at the central occupancy: 53.1 person-h more (95% CI +43.2 to +63.0 person-h).
 - **Counterfactual: no bus lane.** Mean bus corridor time: 17.9 s more (95% CI +7.7 to +28.1 s); shorter in 2 of 20 seeds. P90: 35.5 s more (95% CI +3.7 to +67.3 s). General-traffic delay: 111.43 veh-h less (95% CI -119.59 to -103.26 veh-h). Person delay at the central occupancy: 127.5 person-h less (95% CI -139.5 to -115.6 person-h).
+- **Costs that those four measures do not show.** (b) Bus lane extended over the corridor: car time through the four-lane section 8.4 s more (95% CI +3.8 to +13.1 s); car delay on the modelled roads 4.66 veh-h more (95% CI +0.67 to +8.64 veh-h). (c) Transit signal priority: car time through the four-lane section 7.2 s more (95% CI +1.0 to +13.3 s); spread (SD) of bus corridor time 15.8 s more (95% CI +4.7 to +27.0 s).
 - **Most of the general-traffic delay is a queue outside the modelled roads.** In the baseline only 244 of 1,341 veh-h is lost on the network's roads in the measured hour; most of the rest is cars waiting to enter, because the calibrated Woodsville Tunnel inflow is more than its entries can take. On the roads alone, removing the bus lane changes general-traffic delay by -2.2 [-6.2, +1.8] veh-h, against -111.4 [-119.6, -103.3] veh-h with the queue: the person-hours it appears to save are almost all in that queue, whose size follows from the assumed inflow.
 
 Intervals are 95% t-intervals of the seed-by-seed differences from the baseline. "No detectable change" is about the
@@ -216,9 +217,13 @@ break-even column is the bus load at which a scheme's change in person delay is 
 
 **Run health.** Over all evaluation runs: 119 teleports (SUMO removing a stuck vehicle),
 27822 cars that never entered the network (charged a lower-bound delay up to the
-end of the run) and 25 corridor buses that did not reach their last corridor stop. Those buses
-have no end-to-end time, so the bus corridor times leave them out and flatter a scheme that has more of them
-(Counterfactual: no bus lane: 3; Baseline: existing part-day bus lane (LTA markings): 3; (b) Bus lane extended over the corridor: 7; (c) Transit signal priority: 6; (b)+(c) Extended bus lane with TSP: 4; (d) Queue jump with bus head start at the worst junction: 2; the baseline mean rests on 855 buses).
+end of the run) and 25 corridor buses that missed a planned corridor stop: re-running those runs shows
+every one missed stop 60119, just before a signalised crossing
+([`outputs/results/buses_missing_a_stop.csv`](outputs/results/buses_missing_a_stop.csv), from
+[`scripts/missed_stops.py`](scripts/missed_stops.py)). The bus corridor times leave out 11 of them that
+serve the whole corridor and did reach its last stop, all slow (Counterfactual: no bus lane: 1; Baseline: existing part-day bus lane (LTA markings): 1; (b) Bus lane extended over the corridor: 4; (c) Transit signal priority: 3; (b)+(c) Extended bus lane with TSP: 1; (d) Queue jump with bus head start at the worst junction: 1; the baseline mean rests on
+855 buses). Putting their times back changes no conclusion. The differences in mean bus corridor
+time (s) become: Counterfactual: no bus lane: +18.0 [+7.4, +28.5]; (b) Bus lane extended over the corridor: +8.7 [-0.6, +17.9]; (c) Transit signal priority: -2.1 [-10.0, +5.8]; (b)+(c) Extended bus lane with TSP: -9.8 [-24.5, +4.8]; (d) Queue jump with bus head start at the worst junction: +14.3 [+4.7, +23.9].
 
 ## Calibration
 
@@ -379,14 +384,14 @@ The full pipeline takes a few hours on a laptop, most of it the calibration grid
 
 ## Tests
 
-103 tests, 11 of which rebuild the networks with SUMO and run short
-simulations; 103 passed at the last run ([`outputs/qa/tests.json`](outputs/qa/tests.json)).
+105 tests, 11 of which rebuild the networks with SUMO and run short
+simulations; 105 passed at the last run ([`outputs/qa/tests.json`](outputs/qa/tests.json)).
 
 The suite was mutation-tested with [`scripts/mutate.py`](scripts/mutate.py), which plants one deliberate bug at a time
 in the metrics, corridor rule, run summaries, demand, signal plans, scheme builders, calibration and report code and
 checks that a test fails. First run: 51 of 52 bugs
 caught ([`outputs/qa/mutation_first_run.json`](outputs/qa/mutation_first_run.json)). After adding tests for the
-survivors: 54 of 54 ([`outputs/qa/mutation.json`](outputs/qa/mutation.json)).
+survivors: 56 of 56 ([`outputs/qa/mutation.json`](outputs/qa/mutation.json)).
 No mutant survives the final run.
 
 GitHub Actions runs the tests on the committed data without downloading any

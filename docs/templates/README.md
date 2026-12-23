@@ -151,9 +151,13 @@ break-even column is the bus load at which a scheme's change in person delay is 
 
 **Run health.** Over all evaluation runs: {{ res.runs.teleports_total }} teleports (SUMO removing a stuck vehicle),
 {{ res.runs.cars_not_inserted_total }} cars that never entered the network (charged a lower-bound delay up to the
-end of the run) and {{ res.runs.buses_incomplete_total }} corridor buses that did not reach their last corridor stop. Those buses
-have no end-to-end time, so the bus corridor times leave them out and flatter a scheme that has more of them
-({{ derived.incomplete_by_scheme }}; the baseline mean rests on {{ derived.base_bus_n }} buses).
+end of the run) and {{ res.runs.buses_incomplete_total }} corridor buses that missed a planned corridor stop: re-running those runs shows
+every one missed stop {{ derived.missed_stop_ids }}, just before a signalised crossing
+([`outputs/results/buses_missing_a_stop.csv`](outputs/results/buses_missing_a_stop.csv), from
+[`scripts/missed_stops.py`](scripts/missed_stops.py)). The bus corridor times leave out {{ derived.missed.n }} of them that
+serve the whole corridor and did reach its last stop, all slow ({{ derived.missed.by_scheme }}; the baseline mean rests on
+{{ derived.base_bus_n }} buses). Putting their times back changes no conclusion. The differences in mean bus corridor
+time (s) become: {{ derived.missed.text }}.
 
 ## Calibration
 

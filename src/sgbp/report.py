@@ -11,6 +11,7 @@ import gzip
 import json
 import re
 
+from . import metrics
 from .paths import CONFIG, DATA, DOCS, OUT, ROOT
 
 TEMPLATES = DOCS / "templates"
@@ -114,6 +115,9 @@ def findings(d):
                    f"{round(d['share_lower'] * d['n'])} of {d['n']} seeds. P90: {sy['bus_tt_p90_s']}. "
                    f"General-traffic delay: {sy['car_delay_veh_h']}. Person delay at the central occupancy: "
                    f"{sy['person_delay_h']}.")
+    hidden = hidden_costs(res, dv)
+    if hidden:
+        out.append(hidden)
     out.append(boundary_queue(d=res["results"], dv=dv))
     return "\n".join(out)
 
@@ -133,6 +137,37 @@ def summary_line(d):
     if cf and cf["lo"] > 0:
         text += f" Removing the existing bus lane costs buses {cf['mean']:.1f} s."
     return text
+
+
+def hidden_costs(res, dv):
+    """Measurable costs of schemes (b), (c) and (b)+(c) in rows of the results table that the bullets above leave out."""
+    rows = [("car_corridor_tt_mean_s", "car time through the four-lane section"),
+            ("car_delay_all_edges_veh_h", "car delay on the modelled roads"),
+            ("bus_tt_sd_s", "spread (SD) of bus corridor time")]
+    parts = []
+    for k in ("bus_lane_extended", "tsp", "bus_lane_extended_tsp"):
+        hit = [f"{name} {dv['say'][k][m]}" for m, name in rows
+               if k in res["results"] and res["results"][k][m]["vs_baseline"]["lo"] > 0]
+        if hit:
+            parts.append(f"{res['schemes'][k]['label']}: " + "; ".join(hit) + ".")
+    return "- **Costs that those four measures do not show.** " + " ".join(parts) if parts else ""
+
+
+def missed_stop_buses(rows, allps, d):
+    """End-to-end buses left out of the bus corridor times because they missed a stop, and the paired differences
+    with their measured first-to-last times put back into each seed's mean."""
+    out = {}
+    means = {}
+    for r in allps:
+        extra = [float(x["first_to_last_s"]) for x in rows if x["scheme"] == r["scheme"] and x["seed"] == r["seed"]
+                 and x["end_to_end"] == "True"]
+        n = int(r["bus_n"])
+        means.setdefault(r["scheme"], {})[int(r["seed"])] = (n * float(r["bus_tt_mean_s"]) + sum(extra)) / (n + len(extra))
+        out[r["scheme"]] = out.get(r["scheme"], 0) + len(extra)
+    labels = {k: v["label"] for k, v in d["res"]["schemes"].items()}
+    diffs = {k: metrics.paired_diff(means[k], means["baseline"]) for k in labels if k != "baseline"}
+    return {"n": sum(out.values()), "by_scheme": "; ".join(f"{labels[k]}: {out[k]}" for k in labels),
+            "diffs": diffs, "text": "; ".join(f"{labels[k]}: {_ci(v)}" for k, v in diffs.items())}
 
 
 def boundary_queue(d, dv):
@@ -182,9 +217,9 @@ def derived(d):
     out["extended_share"] = d["lane"]["extended_bus_lane_m"] / d["lane"]["corridor_length_m"]
     out["n_alternatives_stable"] = sum(1 for a in d["choice"]["alternatives"] if a["stable"])
     allps = _csv(OUT / "results" / "per_seed.csv")
-    out["incomplete_by_scheme"] = "; ".join(
-        f"{v['label']}: {sum(int(r['buses_incomplete']) for r in allps if r['scheme'] == k)}"
-        for k, v in d["res"]["schemes"].items())
+    missed = _csv(OUT / "results" / "buses_missing_a_stop.csv")
+    out["missed"] = missed_stop_buses(missed, allps, d)
+    out["missed_stop_ids"] = " ".join(sorted({s for r in missed for s in r["missed_stops"].split()}))
     ps = [r for r in allps if r["scheme"] == "baseline"]
     out["base_bus_n"] = sum(int(r["bus_n"]) for r in ps)
     out["base_on_road_delay"] = sum(float(r["car_delay_all_edges_veh_h"]) for r in ps) / len(ps)
@@ -219,7 +254,7 @@ def derived(d):
 
 UNITS = {"bus_tt_mean_s": "s", "bus_tt_p90_s": "s", "bus_tt_sd_s": "s", "car_delay_veh_h": "veh-h",
          "car_delay_side_roads_veh_h": "veh-h", "car_corridor_tt_mean_s": "s", "person_delay_h": "person-h",
-         "bus_delay_veh_h": "veh-h"}
+         "bus_delay_veh_h": "veh-h", "car_delay_all_edges_veh_h": "veh-h"}
 
 
 def say(d, unit):

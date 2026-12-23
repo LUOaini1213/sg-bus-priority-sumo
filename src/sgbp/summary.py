@@ -135,7 +135,8 @@ def summarise(run_dir, info, a, meta=None):
         if float(el.get("arrival", -1)) < 0:
             unfinished += 1
     # corridor buses: every bus whose planned departure lies in the window and that serves >= 2 corridor stops;
-    # a bus that has not reached its last corridor stop by the end of the run is counted as incomplete
+    # a bus that missed any planned corridor stop is counted as incomplete and has no row here, even if it reached
+    # its last stop (outputs/results/buses_missing_a_stop.csv lists these buses)
     bus_rows, incomplete = [], 0
     for vid in sorted(route_corridor_stops or stop_ev):
         ev = stop_ev.get(vid, {})

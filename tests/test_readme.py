@@ -77,3 +77,14 @@ def test_summary_line_follows_the_intervals():
     line = report.summary_line(d)
     assert "faster buses on average than on the road as it is: (c) Transit signal priority." in line
     assert "No scheme" not in line
+
+
+def test_hidden_costs_lists_only_intervals_above_zero():
+    d = report.load_data()
+    text = report.hidden_costs(d["res"], d["derived"])
+    assert "(b) Bus lane extended over the corridor: car time through the four-lane section" in text
+    assert "no detectable change" not in text and "(b)+(c)" not in text
+    for k in ("bus_lane_extended", "tsp"):
+        for m in ("car_corridor_tt_mean_s", "car_delay_all_edges_veh_h", "bus_tt_sd_s"):
+            d["res"]["results"][k][m]["vs_baseline"]["lo"] = -1.0
+    assert report.hidden_costs(d["res"], d["derived"]) == ""
