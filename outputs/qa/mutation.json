@@ -1,11 +1,11 @@
 {
-  "mutants": 52,
-  "valid": 52,
-  "killed": 52,
+  "mutants": 54,
+  "valid": 54,
+  "killed": 54,
   "survived": [],
   "not_applied_or_invalid": [],
   "suite": "pytest -m 'not sumo'",
-  "minutes": 3.7,
+  "minutes": 3.2,
   "results": [
     {
       "file": "metrics.py",
@@ -260,6 +260,16 @@
     {
       "file": "report.py",
       "mutant": "percent format",
+      "status": "killed"
+    },
+    {
+      "file": "report.py",
+      "mutant": "bus speed over the road sections instead of stop to stop",
+      "status": "killed"
+    },
+    {
+      "file": "report.py",
+      "mutant": "a gain claimed although the interval spans zero",
       "status": "killed"
     },
     {

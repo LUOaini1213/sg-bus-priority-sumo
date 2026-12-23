@@ -13,14 +13,19 @@ priority and a queue jump with the road as it is, over 20 paired random seeds.
 
 ## What came out
 
-- **The screen's top corridor already has a bus lane for part of its length.** LTA's lane markings show a part-day bus lane on the southbound kerb lane for 369 m of the 1682 m corridor (22%), plus 448 m of dashed sections that other traffic may enter. OpenStreetMap does not map it, and a screen built on general-traffic speeds cannot see it.
-- **(b) Bus lane extended over the corridor.** Mean bus corridor time: no detectable change (+7.9 s, 95% CI -1.6 to +17.4 s). P90: no detectable change (+24.5 s, 95% CI -13.1 to +62.0 s). General-traffic delay: no detectable change (+2.00 veh-h, 95% CI -4.80 to +8.80 veh-h). Person delay at the central occupancy: no detectable change (+3.6 person-h, 95% CI -9.0 to +16.3 person-h).
-- **(c) Transit signal priority.** Mean bus corridor time: no detectable change (-2.7 s, 95% CI -10.4 to +5.0 s). P90: no detectable change (+1.4 s, 95% CI -14.8 to +17.7 s). General-traffic delay: no detectable change (+2.70 veh-h, 95% CI -6.23 to +11.62 veh-h). Person delay at the central occupancy: no detectable change (+9.0 person-h, 95% CI -3.1 to +21.2 person-h).
-- **(b)+(c) Extended bus lane with TSP.** Mean bus corridor time: no detectable change (-10.1 s, 95% CI -24.0 to +3.8 s). P90: no detectable change (+3.5 s, 95% CI -47.3 to +54.3 s). General-traffic delay: no detectable change (-1.00 veh-h, 95% CI -9.89 to +7.88 veh-h). Person delay at the central occupancy: no detectable change (-8.2 person-h, 95% CI -23.6 to +7.2 person-h).
-- **(d) Queue jump with bus head start at the worst junction.** Mean bus corridor time: 14.2 s more (95% CI +5.1 to +23.3 s). P90: no detectable change (+26.2 s, 95% CI -5.9 to +58.2 s). General-traffic delay: 22.18 veh-h more (95% CI +15.54 to +28.82 veh-h). Person delay at the central occupancy: 53.1 person-h more (95% CI +43.2 to +63.0 person-h).
-- **Counterfactual: no bus lane.** Mean bus corridor time: 17.9 s more (95% CI +7.7 to +28.1 s). P90: 35.5 s more (95% CI +3.7 to +67.3 s). General-traffic delay: 111.43 veh-h less (95% CI -119.59 to -103.26 veh-h). Person delay at the central occupancy: 127.5 person-h less (95% CI -139.5 to -115.6 person-h).
+**No scheme tested made buses measurably faster on average than the road as it is.** Measurably slower: (d) Queue jump with bus head start at the worst junction. Removing the existing bus lane costs buses 17.9 s.
 
-Intervals are 95% t-intervals of the seed-by-seed differences from the baseline. Read the numbers as a comparison
+- **The screen's top corridor already has a bus lane for part of its length.** LTA's lane markings show a part-day bus lane on the southbound kerb lane for 369 m of the 1682 m corridor (22%), plus 448 m of dashed sections that other traffic may enter. OpenStreetMap does not map it, and a screen built on general-traffic speeds cannot see it.
+- **(b) Bus lane extended over the corridor.** Mean bus corridor time: no detectable change (+7.9 s, 95% CI -1.6 to +17.4 s); shorter in 6 of 20 seeds. P90: no detectable change (+24.5 s, 95% CI -13.1 to +62.0 s). General-traffic delay: no detectable change (+2.00 veh-h, 95% CI -4.80 to +8.80 veh-h). Person delay at the central occupancy: no detectable change (+3.6 person-h, 95% CI -9.0 to +16.3 person-h).
+- **(c) Transit signal priority.** Mean bus corridor time: no detectable change (-2.7 s, 95% CI -10.4 to +5.0 s); shorter in 13 of 20 seeds. P90: no detectable change (+1.4 s, 95% CI -14.8 to +17.7 s). General-traffic delay: no detectable change (+2.70 veh-h, 95% CI -6.23 to +11.62 veh-h). Person delay at the central occupancy: no detectable change (+9.0 person-h, 95% CI -3.1 to +21.2 person-h).
+- **(b)+(c) Extended bus lane with TSP.** Mean bus corridor time: no detectable change (-10.1 s, 95% CI -24.0 to +3.8 s); shorter in 16 of 20 seeds. P90: no detectable change (+3.5 s, 95% CI -47.3 to +54.3 s). General-traffic delay: no detectable change (-1.00 veh-h, 95% CI -9.89 to +7.88 veh-h). Person delay at the central occupancy: no detectable change (-8.2 person-h, 95% CI -23.6 to +7.2 person-h).
+- **(d) Queue jump with bus head start at the worst junction.** Mean bus corridor time: 14.2 s more (95% CI +5.1 to +23.3 s); shorter in 1 of 20 seeds. P90: no detectable change (+26.2 s, 95% CI -5.9 to +58.2 s). General-traffic delay: 22.18 veh-h more (95% CI +15.54 to +28.82 veh-h). Person delay at the central occupancy: 53.1 person-h more (95% CI +43.2 to +63.0 person-h).
+- **Counterfactual: no bus lane.** Mean bus corridor time: 17.9 s more (95% CI +7.7 to +28.1 s); shorter in 2 of 20 seeds. P90: 35.5 s more (95% CI +3.7 to +67.3 s). General-traffic delay: 111.43 veh-h less (95% CI -119.59 to -103.26 veh-h). Person delay at the central occupancy: 127.5 person-h less (95% CI -139.5 to -115.6 person-h).
+- **Most of the general-traffic delay is a queue outside the modelled roads.** In the baseline only 244 of 1,341 veh-h is lost on the network's roads in the measured hour; most of the rest is cars waiting to enter, because the calibrated Woodsville Tunnel inflow is more than its entries can take. On the roads alone, removing the bus lane changes general-traffic delay by -2.2 [-6.2, +1.8] veh-h, against -111.4 [-119.6, -103.3] veh-h with the queue: the person-hours it appears to save are almost all in that queue, whose size follows from the assumed inflow.
+
+Intervals are 95% t-intervals of the seed-by-seed differences from the baseline. "No detectable change" is about the
+mean over seeds and is not proof of no effect: a few seeds with stuck traffic (see Run health) widen
+the intervals. Read the numbers as a comparison
 between schemes inside one calibrated model, not as forecasts: the calibration and its limits are set out below.
 
 ## Choosing the corridor
@@ -76,8 +81,9 @@ are short hotspots rather than corridors; they are listed in
 ![Study corridor](docs/figures/corridor_map.png)
 
 - **Road.** A dual carriageway with 4 southbound lanes over
-  77% of its length, 1682 m from MOM Services
-  Centre (stop 60179) to Hoa Nam Building on Jalan Besar (stop 07329).
+  77% of its length: 1682 m of road sections,
+  1550 m between the first stop, MOM Services Centre (60179), and the last, Hoa Nam Building
+  on Jalan Besar (07329).
   The network comes from OpenStreetMap (`osm_base` 2026-11-08), built with SUMO netconvert for
   left-hand traffic: 429 edges and 46 signals in the study area.
 - **Signals on the corridor.** 2 junction signals (Boon Keng Road and Lavender Street) and
@@ -135,13 +141,14 @@ the baseline with its 95% CI.
 | Bus corridor time, SD (s) | 43.1<br>+8.5 [-5.7, +22.7] | 34.6 | 47.9<br>+13.3 [-1.9, +28.6] | 50.4<br>+15.8 [+4.7, +27.0] | 40.5<br>+5.9 [-15.0, +26.8] | 45.4<br>+10.8 [-1.9, +23.4] |
 | Car time through the four-lane section, mean (s) | 166.5<br>+0.6 [-4.9, +6.2] | 165.9 | 174.3<br>+8.4 [+3.8, +13.1] | 173.1<br>+7.2 [+1.0, +13.3] | 170.9<br>+5.0 [-2.4, +12.3] | 202.3<br>+36.4 [+28.8, +44.0] |
 | General traffic delay, network (veh-h) | 1,229.8<br>-111.4 [-119.6, -103.3] | 1,341.2 | 1,343.2<br>+2.0 [-4.8, +8.8] | 1,343.9<br>+2.7 [-6.2, +11.6] | 1,340.2<br>-1.0 [-9.9, +7.9] | 1,363.4<br>+22.2 [+15.5, +28.8] |
+| Car delay on the network's roads in the measured hour, queue to enter left out (veh-h) | 242.2<br>-2.2 [-6.2, +1.8] | 244.4 | 249.1<br>+4.7 [+0.7, +8.6] | 248.3<br>+3.9 [-0.8, +8.5] | 245.5<br>+1.1 [-4.5, +6.7] | 274.5<br>+30.1 [+24.0, +36.2] |
 | Car delay on side-road approaches (veh-h) | 11.38<br>-0.25 [-0.40, -0.10] | 11.63 | 10.29<br>-1.34 [-1.49, -1.19] | 12.51<br>+0.87 [+0.54, +1.21] | 11.59<br>-0.04 [-0.57, +0.48] | 13.31<br>+1.68 [+1.47, +1.89] |
 | Bus delay, all modelled buses (veh-h) | 13.12<br>+0.43 [+0.21, +0.66] | 12.69 | 12.71<br>+0.03 [-0.16, +0.21] | 12.83<br>+0.14 [-0.04, +0.31] | 12.52<br>-0.17 [-0.46, +0.11] | 13.30<br>+0.61 [+0.39, +0.82] |
 | Person delay at central occupancy (person-h) | 2,124<br>-128 [-139, -116] | 2,251 | 2,255<br>+4 [-9, +16] | 2,260<br>+9 [-3, +21] | 2,243<br>-8 [-24, +7] | 2,304<br>+53 [+43, +63] |
 
 Files: per seed [`outputs/results/per_seed.csv`](outputs/results/per_seed.csv); summary
 [`outputs/results/summary.json`](outputs/results/summary.json). Baseline buses take
-293 s on average, 20.7 km/h with dwell.
+293 s on average, 19.1 km/h with dwell.
 
 ![Paired differences](docs/figures/results_paired_differences.png)
 
@@ -209,7 +216,9 @@ break-even column is the bus load at which a scheme's change in person delay is 
 
 **Run health.** Over all evaluation runs: 119 teleports (SUMO removing a stuck vehicle),
 27822 cars that never entered the network (charged a lower-bound delay up to the
-end of the run) and 25 corridor buses that did not finish (counted, not dropped).
+end of the run) and 25 corridor buses that did not reach their last corridor stop. Those buses
+have no end-to-end time, so the bus corridor times leave them out and flatter a scheme that has more of them
+(Counterfactual: no bus lane: 3; Baseline: existing part-day bus lane (LTA markings): 3; (b) Bus lane extended over the corridor: 7; (c) Transit signal priority: 6; (b)+(c) Extended bus lane with TSP: 4; (d) Queue jump with bus head start at the worst junction: 2; the baseline mean rests on 855 buses).
 
 ## Calibration
 
@@ -334,10 +343,13 @@ Method); and the fit is to the medians of 6 mornings, not to any one morning.
   not divert when a scheme slows it, and no one switches to the bus.
 - The demand pattern is synthetic and fitted to speeds only; the signal plans are assumptions, not GLIDE.
 - At the chosen calibration point the Woodsville Tunnel inflow is more than its boundary entries can take: in the
-  baseline about 257 cars per run never enter the network, and the lower-bound
-  delay charged to them is 7% of the general-traffic delay
-  (97 of 1341 veh-h). Differences in
-  general-traffic delay between schemes are therefore partly differences in that boundary queue.
+  baseline about 257 cars per run never enter the network (charged a lower-bound
+  97 veh-h), and many more enter late. The delay on the modelled roads in the measured hour is
+  244 veh-h, 18% of the 1,341 veh-h of general-traffic delay. Differences in
+  general-traffic and person delay between schemes can therefore be mostly differences in that boundary queue, as
+  they are for the counterfactual.
+- Only scheme (d) changes the cycle at its junction (126 s against 120 s at the other signals), so that
+  signal drifts against its neighbours. Its result mixes the head start with that drift; they were not tested apart.
 - One demand level, 20 seeds per scheme and a single measured hour; no sensitivity runs on the
   signal cycle, dwell constants or demand pattern were made, to keep the batches short.
 - Dwell parameters are assumptions; alightings are not modelled; stops are on the kerb lane, not in bays, so a
@@ -348,7 +360,7 @@ Method); and the fit is to the medians of 6 mornings, not to any one morning.
 - Lane use at stop lines comes from OpenStreetMap turn-lane tags where they exist and from netconvert's defaults
   elsewhere; it was not checked against the road. This matters most for the queue jump, which rests on the modelled
   kerb lane at Lavender Street.
-- The screen ranks corridors by general-traffic speed. In this model the existing lane saves buses 17.9 s on average (removing it costs 7.7 to 28.1 s), so on corridors with bus lanes the screen's bus-hours overstate what buses actually lose.
+- The screen ranks corridors by general-traffic speed. In this model the existing lane saves buses 17.9 s on average (removing it costs 7.7 to 28.1 s), so on corridors with bus lanes the screen's bus-hours may overstate what buses lose.
 
 ## Run it
 
@@ -367,23 +379,24 @@ The full pipeline takes a few hours on a laptop, most of it the calibration grid
 
 ## Tests
 
-100 tests, 11 of which rebuild the networks with SUMO and run short
-simulations; 100 passed at the last run ([`outputs/qa/tests.json`](outputs/qa/tests.json)).
+103 tests, 11 of which rebuild the networks with SUMO and run short
+simulations; 103 passed at the last run ([`outputs/qa/tests.json`](outputs/qa/tests.json)).
 
 The suite was mutation-tested with [`scripts/mutate.py`](scripts/mutate.py), which plants one deliberate bug at a time
 in the metrics, corridor rule, run summaries, demand, signal plans, scheme builders, calibration and report code and
 checks that a test fails. First run: 51 of 52 bugs
 caught ([`outputs/qa/mutation_first_run.json`](outputs/qa/mutation_first_run.json)). After adding tests for the
-survivors: 52 of 52 ([`outputs/qa/mutation.json`](outputs/qa/mutation.json)).
+survivors: 54 of 54 ([`outputs/qa/mutation.json`](outputs/qa/mutation.json)).
 No mutant survives the final run.
 
 GitHub Actions runs the tests on the committed data without downloading any
-([`.github/workflows/ci.yml`](.github/workflows/ci.yml)); the workflow has not been run, because this repository has
-not been pushed.
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and runs only short simulations: the calibration grid and the
+evaluation runs are not repeated there.
 
 ## Sources and licences
 
 Every external input, rule and reference, with retrieval dates: [`docs/sources.md`](docs/sources.md). Code: MIT
-([`LICENSE`](LICENSE)). Map data (c) OpenStreetMap contributors, ODbL. Contains information from LTA DataMall and from
+([`LICENSE`](LICENSE)); data keeps its own licence
+([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Map data (c) OpenStreetMap contributors, ODbL. Contains information from LTA DataMall and from
 LTA Lane Marking (GEOJSON) on data.gov.sg, made available under the terms of the Singapore Open Data Licence; this
 study does not imply LTA's endorsement.

@@ -77,7 +77,8 @@ These are set in `config/assumptions.json` and `config/schemes.json` and are sta
   file is from April 2026 and the link totals from the September 2026 network, so services that changed in between
   are left out of the fit.
 - **Traffic volumes.** There are no public counts for these roads; demand is fitted to speeds only.
-- **The CI workflow** has not been run, because the repository has not been pushed.
+- **The full evaluation on another machine.** GitHub Actions runs the tests and short simulations, not the calibration
+  grid or the evaluation runs.
 
 ## Software
 

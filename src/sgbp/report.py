@@ -67,6 +67,7 @@ def load_data():
     d["qa"] = {p.stem: _json(p) for p in sorted(qa.glob("*.json"))} if qa.exists() else {}
     d["derived"] = derived(d)
     d["findings"] = findings(d)
+    d["summary_line"] = summary_line(d)
     d["limitation_screen"] = limitation_screen(d)
     d["cal_boundary"] = cal_boundary(d)
     d["mutation_survivors"] = mutation_survivors(d)
@@ -108,10 +109,42 @@ def findings(d):
             continue
         lab = res["schemes"][k]["label"]
         sy = dv["say"][k]
-        out.append(f"- **{lab}.** Mean bus corridor time: {sy['bus_tt_mean_s']}. P90: {sy['bus_tt_p90_s']}. "
+        d = res["results"][k]["bus_tt_mean_s"]["vs_baseline"]
+        out.append(f"- **{lab}.** Mean bus corridor time: {sy['bus_tt_mean_s']}; shorter in "
+                   f"{round(d['share_lower'] * d['n'])} of {d['n']} seeds. P90: {sy['bus_tt_p90_s']}. "
                    f"General-traffic delay: {sy['car_delay_veh_h']}. Person delay at the central occupancy: "
                    f"{sy['person_delay_h']}.")
+    out.append(boundary_queue(d=res["results"], dv=dv))
     return "\n".join(out)
+
+
+def summary_line(d):
+    """The answer in two sentences, from the signs of the intervals of mean bus time."""
+    res, labels = d["res"]["results"], d["res"]["schemes"]
+    iv = {k: v["bus_tt_mean_s"]["vs_baseline"] for k, v in res.items() if k != "baseline"}
+    schemes = [k for k in ORDER if k in iv and labels[k]["role"] == "scheme"]
+    names = {w: " and ".join(labels[k]["label"] for k in schemes if test(iv[k]))
+             for w, test in (("faster", lambda x: x["hi"] < 0), ("slower", lambda x: x["lo"] > 0))}
+    text = (f"Measurably faster buses on average than on the road as it is: {names['faster']}." if names["faster"] else
+            "**No scheme tested made buses measurably faster on average than the road as it is.**")
+    if names["slower"]:
+        text += f" Measurably slower: {names['slower']}."
+    cf = iv.get("no_bus_lane")
+    if cf and cf["lo"] > 0:
+        text += f" Removing the existing bus lane costs buses {cf['mean']:.1f} s."
+    return text
+
+
+def boundary_queue(d, dv):
+    """Where the general-traffic delay sits: on the modelled roads in the measured hour, or outside them."""
+    cf = d["no_bus_lane"]
+    return (f"- **Most of the general-traffic delay is a queue outside the modelled roads.** In the baseline only "
+            f"{dv['base_on_road_delay']:.0f} of {dv['base_car_delay']:,.0f} veh-h is lost on the network's roads in the "
+            f"measured hour; most of the rest is cars waiting to enter, because the calibrated Woodsville Tunnel inflow "
+            f"is more than its entries can take. On the roads alone, removing the bus lane changes general-traffic "
+            f"delay by {_ci(cf['car_delay_all_edges_veh_h']['vs_baseline'])} veh-h, against "
+            f"{_ci(cf['car_delay_veh_h']['vs_baseline'])} veh-h with the queue: the person-hours it appears to save are "
+            f"almost all in that queue, whose size follows from the assumed inflow.")
 
 
 def limitation_screen(d):
@@ -119,7 +152,7 @@ def limitation_screen(d):
     if cf and cf["n"] > 1 and cf["lo"] > 0:
         return (f"The screen ranks corridors by general-traffic speed. In this model the existing lane saves buses "
                 f"{cf['mean']:.1f} s on average (removing it costs {cf['lo']:.1f} to {cf['hi']:.1f} s), so on corridors "
-                f"with bus lanes the screen's bus-hours overstate what buses actually lose.")
+                f"with bus lanes the screen's bus-hours may overstate what buses lose.")
     return ("The screen ranks corridors by general-traffic speed and cannot see bus lanes; in this model removing the "
             "existing lane made no detectable difference to bus times, so the screen's ranking is not contradicted here.")
 
@@ -139,11 +172,23 @@ def derived(d):
             "car_delay_pct": v["car_delay_veh_h"]["vs_baseline"]["pct_of_baseline"],
             "person_pct": v["person_delay_h"]["vs_baseline"]["pct_of_baseline"],
         }
-    out["baseline_bus_kmh"] = 3.6 * d["lane"]["corridor_length_m"] / base["bus_tt_mean_s"]["mean"]
+    # bus time runs from leaving the first stop to arriving at the last, so the speed uses that distance, not the
+    # length of the corridor's road sections, which start before the first stop and end after the last one
+    ch = {r["stop"]: float(r["chainage_m"]) for r in _csv(OUT / "network" / "corridor_stops_signals.csv")}
+    stops = d["choice"]["chosen"]["stops"]
+    out["stop_to_stop_m"] = ch[stops[-1]] - ch[stops[0]]
+    out["baseline_bus_kmh"] = 3.6 * out["stop_to_stop_m"] / base["bus_tt_mean_s"]["mean"]
     out["existing_share"] = d["lane"]["existing_bus_lane_m"] / d["lane"]["corridor_length_m"]
     out["extended_share"] = d["lane"]["extended_bus_lane_m"] / d["lane"]["corridor_length_m"]
     out["n_alternatives_stable"] = sum(1 for a in d["choice"]["alternatives"] if a["stable"])
-    ps = [r for r in _csv(OUT / "results" / "per_seed.csv") if r["scheme"] == "baseline"]
+    allps = _csv(OUT / "results" / "per_seed.csv")
+    out["incomplete_by_scheme"] = "; ".join(
+        f"{v['label']}: {sum(int(r['buses_incomplete']) for r in allps if r['scheme'] == k)}"
+        for k, v in d["res"]["schemes"].items())
+    ps = [r for r in allps if r["scheme"] == "baseline"]
+    out["base_bus_n"] = sum(int(r["bus_n"]) for r in ps)
+    out["base_on_road_delay"] = sum(float(r["car_delay_all_edges_veh_h"]) for r in ps) / len(ps)
+    out["base_on_road_share"] = out["base_on_road_delay"] / (sum(float(r["car_delay_veh_h"]) for r in ps) / len(ps))
     out["base_car_delay"] = sum(float(r["car_delay_veh_h"]) for r in ps) / len(ps)
     out["base_not_inserted_delay"] = sum(float(r["car_delay_not_inserted_veh_h"]) for r in ps) / len(ps)
     out["base_not_inserted_cars"] = sum(float(r["cars_not_inserted"]) for r in ps) / len(ps)
@@ -250,6 +295,7 @@ METRIC_ROWS = [
     ("bus_tt_sd_s", "Bus corridor time, SD (s)", 1),
     ("car_corridor_tt_mean_s", "Car time through the four-lane section, mean (s)", 1),
     ("car_delay_veh_h", "General traffic delay, network (veh-h)", 1),
+    ("car_delay_all_edges_veh_h", "Car delay on the network's roads in the measured hour, queue to enter left out (veh-h)", 1),
     ("car_delay_side_roads_veh_h", "Car delay on side-road approaches (veh-h)", 2),
     ("bus_delay_veh_h", "Bus delay, all modelled buses (veh-h)", 2),
     ("person_delay_h", "Person delay at central occupancy (person-h)", 0),

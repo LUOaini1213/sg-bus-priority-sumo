@@ -85,6 +85,7 @@ def test_committed_choice_reproduces_from_committed_monitor_data():
     assert saved["chosen"]["score_bus_h_lost_per_h"] == pytest.approx(float(chosen.score))
     assert saved["chosen"]["daily_ranks"] == [int(chosen[f"rank_{m}"]) for m in mornings]
     assert saved["mornings"] == mornings and len(mornings) == 6
+    assert saved["rule"] == rule
     ranking = pd.read_csv(OUT / "corridor" / "corridor_ranking.csv")
     assert list(ranking.road) == list(table.road)
     # the chosen corridor passes the rule it was chosen by
